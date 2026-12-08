@@ -332,6 +332,8 @@ nav button.act{color:#FFFFFF;font-weight:700}
 .kv .good{color:#6FD3AE}.kv .muted{color:#9AA8BC;font-weight:600}
 
 /* Demo mode */
+.surveypill{position:fixed;top:calc(env(safe-area-inset-top) + 86px);right:14px;z-index:20;height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#DCE3EE;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;text-decoration:none}
+@media (max-width:600px){.surveypill{top:calc(env(safe-area-inset-top) + 14px);right:auto;left:14px}}
 .demopill{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:14px;z-index:20;height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#DCE3EE;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
 .demobadge{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 86px);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);left:50%;transform:translateX(-50%);z-index:30;background:rgba(242,163,58,.95);color:#10213A;font-size:12px;font-weight:700;padding:6px 12px;border-radius:14px;pointer-events:none;display:none}
 .demobadge.on{display:block}
@@ -376,6 +378,7 @@ nav button.act{color:#FFFFFF;font-weight:700}
 </section>
 
 <button class="demopill" id="demoBtn" aria-label="Start demo mode"><svg width="12" height="12" viewBox="0 0 24 24" fill="#DCE3EE" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Demo</button>
+<a class="surveypill" id="surveyBtn" onclick="event.stopPropagation()" href="https://docs.google.com/forms/d/1WmJJAvZr-p0VFVc-iYJyzIojDpxQTix82nGNngBUNOM/viewform" target="_blank" rel="noopener" aria-label="Open the DueSoon survey"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#DCE3EE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 4h6M8 4H6v17h12V4h-2"/><path d="M9 11h6M9 15h4"/></svg>Survey</a>
 <div class="demobadge" id="demoBadge">DEMO MODE · tap anywhere to stop</div>
 <div class="finger" id="finger"></div>
 
@@ -618,7 +621,7 @@ nav button.act{color:#FFFFFF;font-weight:700}
     all.forEach(function(s){ s.classList.toggle('on', s===el); });
     if(el.classList.contains('page')) el.scrollTop=0;
     if(el===home&&typeof renderHomeSum==='function'&&subs&&subs.length){ renderHomeSum(); renderHero(); }
-    var db=document.getElementById('demoBtn'); if(db) db.style.display=(el===lock&&!demoOn)?'':'none';
+    var db=document.getElementById('demoBtn'); if(db) db.style.display=(el===lock&&!demoOn)?'':'none'; var sb=document.getElementById('surveyBtn'); if(sb) sb.style.display=(el===lock&&!demoOn)?'':'none';
   }
 
   // ---------- Detail, cancel and savings ----------
@@ -1093,7 +1096,7 @@ nav button.act{color:#FFFFFF;font-weight:700}
   }
   async function scrollPage(el,to,run){ await glide(el,to); await wait(400,run); }
   async function demo(){
-    var run=++demoRun; demoOn=true; demoBadge.classList.add('on'); demoBtn.style.display='none';
+    var run=++demoRun; demoOn=true; demoBadge.classList.add('on'); demoBtn.style.display='none'; document.getElementById('surveyBtn').style.display='none';
     try{
       {
         startLock(); await wait(4300,run);
@@ -1123,7 +1126,7 @@ nav button.act{color:#FFFFFF;font-weight:700}
       demoRun++; demoOn=false; demoBadge.classList.remove('on');
     }catch(e){}
   }
-  function stopDemo(){ demoRun++; demoOn=false; demoBadge.classList.remove('on'); demoBtn.style.display=lock.classList.contains('on')?'':'none'; }
+  function stopDemo(){ demoRun++; demoOn=false; demoBadge.classList.remove('on'); demoBtn.style.display=lock.classList.contains('on')?'':'none'; document.getElementById('surveyBtn').style.display=demoBtn.style.display; }
   demoBtn.addEventListener('click',function(e){ e.stopPropagation(); goFull(); demo(); });
   // A real tap anywhere stops the demo (scripted taps are not counted).
   var swallow=false;
