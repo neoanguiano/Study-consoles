@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DueSoon">
+<meta name="theme-color" content="#0E1726">
+<title>DueSoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --navy:#10213A; --navy2:#1E3556; --lock:#1B2A40; --amber:#F2A33A;
+  --ink:#10213A; --muted:#4A5A73; --soft:#C9D3E3; --bg:#F4F6FA;
+  --warn:#B42318; --brown:#8A4B00; --green:#1E6B52;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--lock);overflow:hidden;overscroll-behavior:none}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+
+.screen{position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .45s ease, transform .45s ease;transform:scale(1.02)}
+.screen.on{opacity:1;pointer-events:auto;transform:scale(1)}
+.wrap{width:100%;max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+
+/* Lock screen */
+#lock{background:var(--lock)}
+#lock .wrap{align-items:center;padding:calc(env(safe-area-inset-top) + 64px) 14px calc(env(safe-area-inset-bottom) + 32px)}
+.date{font-size:18px;font-weight:500;color:#DCE3EE}
+.time{font-size:88px;font-weight:600;letter-spacing:-2px;line-height:1.05}
+.stack{margin-top:auto;margin-bottom:12vh;width:100%;display:flex;flex-direction:column;gap:8px}
+.notif{width:100%;border:0;text-align:left;border-radius:22px;padding:14px 16px;display:flex;gap:12px;color:var(--ink);opacity:0;transform:translateY(28px) scale(.96)}
+.notif.main{background:#F1F3F7}
+.notif.second{background:#DDE2EA;align-items:center;padding:12px 16px}
+.notif.in{animation:arrive .6s cubic-bezier(.2,.9,.3,1) forwards}
+.notif.main.in{animation:arrive .6s cubic-bezier(.2,.9,.3,1) forwards, glow 2.4s ease-in-out .9s infinite}
+@keyframes arrive{0%{opacity:0;transform:translateY(28px) scale(.96)}70%{opacity:1;transform:translateY(-3px) scale(1.005)}100%{opacity:1;transform:none}}
+@keyframes glow{0%,100%{background-color:#F1F3F7;box-shadow:0 0 0 0 rgba(242,163,58,0)}50%{background-color:#FDE1BC;box-shadow:0 0 0 4px rgba(242,163,58,.55),0 0 18px 2px rgba(242,163,58,.35)}}
+.appicon{width:40px;height:40px;flex-shrink:0;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.ntext{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.nrow{display:flex;justify-content:space-between;align-items:center}
+.nrow b{font-size:15px}.nrow span{font-size:13px;color:var(--muted)}
+.ntitle{font-size:15px;font-weight:600}
+.nbody{font-size:14px;color:#33435C;line-height:1.35}
+.hint{margin-top:14px;font-size:13px;color:#8C9AB0;text-align:center;opacity:0;transition:opacity .6s}
+.hint.show{opacity:1}
+
+/* Splash */
+#splash{background:var(--navy)}
+#splash .wrap{align-items:center;justify-content:center;gap:28px;padding-bottom:22vh;position:relative}
+.logo-big{width:min(62vw,240px);height:auto}
+.brand{margin:0;font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;letter-spacing:-1px}
+.brand span{color:var(--amber)}
+.tag{margin:6px 0 0;font-size:17px;color:var(--soft);text-align:center}
+.loader{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14vh);transform:translateX(-50%);width:220px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.track{width:220px;height:6px;border-radius:3px;background:var(--navy2);overflow:hidden}
+.fill{width:0;height:6px;border-radius:3px;background:var(--amber)}
+#splash.on .fill{animation:load 2.2s ease-in-out forwards}
+@keyframes load{0%{width:4%}60%{width:72%}100%{width:100%}}
+.loader small{font-size:13px;color:var(--soft)}
+
+/* Home */
+#home{background:var(--bg);color:var(--ink);overflow-y:auto}
+#home .wrap{height:auto;min-height:100%}
+.hero{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 20px) 24px 28px;display:flex;flex-direction:column;gap:20px;border-radius:0 0 28px 28px}
+.hbar{display:flex;align-items:center;justify-content:space-between}
+.wordmark{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:0}
+.wordmark span{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700}
+.bell{width:44px;height:44px;border-radius:22px;border:0;background:var(--navy2);display:flex;align-items:center;justify-content:center}
+.save{display:flex;flex-direction:column;gap:6px}
+.save small{font-size:14px;color:var(--soft)}
+.save strong{font-family:'Space Grotesk',sans-serif;font-size:44px;color:var(--amber)}
+.cta{height:48px;border-radius:14px;border:0;background:var(--amber);color:var(--ink);font-size:16px;font-weight:600}
+.list{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.list h2{margin:0;font-size:18px;font-weight:600}
+.card{background:#fff;border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px}
+.card.col{flex-direction:column;align-items:stretch;gap:12px}
+.card.urgent{animation:cardglow 2.4s ease-in-out .8s infinite}
+@keyframes cardglow{0%,100%{background-color:#FFFFFF;box-shadow:0 0 0 0 rgba(242,163,58,0)}50%{background-color:#FDE1BC;box-shadow:0 0 0 3px rgba(242,163,58,.5),0 0 14px 2px rgba(242,163,58,.3)}}
+#home.on .list > .card.urgent{animation:rise .5s ease .16s forwards, cardglow 2.4s ease-in-out .8s infinite}
+.badge{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.badge.o{background:#FDEBD0;color:var(--brown)}.badge.g{background:#DCEFE7;color:var(--green)}
+.cinfo{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.cinfo b{font-weight:600}
+.cinfo .o{font-size:13px;color:var(--brown)}.cinfo .g{font-size:13px;color:var(--green)}
+.warn{font-size:12px;font-weight:600;color:var(--warn);display:flex;align-items:center;gap:4px}
+.price{font-weight:600}.ok{font-size:13px;font-weight:600;color:var(--green)}
+.gymtext{font-size:14px;color:var(--muted)}
+.btns{display:flex;gap:10px}
+.btns button{flex:1;height:44px;border-radius:12px;font-size:14px;font-weight:600}
+.b1{border:1px solid var(--ink);background:#fff;color:var(--ink)}
+.b2{border:0;background:var(--ink);color:#fff}
+nav{height:calc(72px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #E1E6EE;display:flex;align-items:center;justify-content:space-around;font-size:12px;font-weight:500;color:var(--muted);position:sticky;bottom:0}
+nav .act{color:var(--ink);font-weight:700}
+#home .list > *{opacity:0;transform:translateY(12px)}
+#home.on .list > *{animation:rise .5s ease forwards}
+#home.on .list > *:nth-child(2){animation-delay:.08s}
+#home.on .list > *:nth-child(3){animation-delay:.16s}
+#home.on .list > *:nth-child(4){animation-delay:.24s}
+#home.on .list > *:nth-child(5){animation-delay:.32s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Dark mode */
+html,body,#lock{background:#0E1726}
+.notif{color:#EEF2F7}
+.notif.main{background:#24324A}
+.notif.second{background:#1C2A3E}
+.nrow span{color:#9AA8BC}
+.nbody{color:#C9D3E3}
+.appicon{background:#0B1626;box-shadow:inset 0 0 0 1px #2C3D57}
+@keyframes glow{0%,100%{background-color:#24324A;box-shadow:0 0 0 0 rgba(242,163,58,0)}50%{background-color:#4D3518;box-shadow:0 0 0 3px rgba(242,163,58,.6),0 0 18px 2px rgba(242,163,58,.35)}}
+#home{background:#0B1420;color:#EEF2F7}
+.hero{background:#10213A}
+.list h2{color:#FFFFFF}
+.card{background:#17243A}
+@keyframes cardglow{0%,100%{background-color:#17243A;box-shadow:0 0 0 0 rgba(242,163,58,0)}50%{background-color:#4A3316;box-shadow:0 0 0 3px rgba(242,163,58,.55),0 0 14px 2px rgba(242,163,58,.3)}}
+.badge.o{background:#4A3316;color:#F7C27A}
+.badge.g{background:#173D33;color:#6FD3AE}
+.cinfo .o{color:#F2B566}
+.cinfo .g,.ok{color:#6FD3AE}
+.warn{color:#FF8A7A}
+.warn svg{stroke:#FF8A7A}
+.gymtext{color:#A9B6C9}
+.b1{background:transparent;border:1px solid #C9D3E3;color:#FFFFFF}
+.b2{background:#F2A33A;color:#10213A}
+nav{background:#111C2D;border-top:1px solid #22324A;color:#9AA8BC}
+nav .act{color:#FFFFFF}
+
+/* Shared for new screens */
+[hidden]{display:none !important}
+input,select{font:inherit;-webkit-user-select:text;user-select:text}
+.card[data-open]{cursor:pointer}
+.listhead{display:flex;align-items:center;justify-content:space-between}
+.addbtn{height:40px;padding:0 16px;border-radius:20px;border:0;background:var(--amber);color:#10213A;font-weight:700;font-size:14px}
+.page{background:#0B1420;color:#EEF2F7;overflow-y:auto}
+.page .wrap > *{flex-shrink:0}
+.page .wrap{height:auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 16px) 22px calc(env(safe-area-inset-bottom) + 28px);gap:18px}
+.topbar{display:flex;align-items:center;gap:12px}
+.back{width:44px;height:44px;border-radius:22px;border:0;background:#17243A;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.topbar h1{margin:0;font-size:20px;font-weight:700}
+.panel{background:#17243A;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:16px;font-weight:600;color:#FFFFFF}
+.dhead{display:flex;align-items:center;gap:14px}
+.dhead .badge{width:52px;height:52px;font-size:18px}
+.dname{font-size:20px;font-weight:700}
+.dstatus{font-size:14px;color:#F2B566}
+.dprice{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:#F2A33A}
+.dnote{font-size:14px;color:#FF8A7A;display:flex;gap:6px;align-items:center}
+.alt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:#0F1A2B;border:1px solid #22324A}
+.alt b{display:block;font-size:15px}
+.alt span{font-size:13px;color:#A9B6C9}
+.alt .tag2{font-size:12px;font-weight:700;color:#10213A;background:#6FD3AE;border-radius:10px;padding:4px 8px;white-space:nowrap}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.steps li{display:flex;gap:12px;font-size:14px;line-height:1.4;color:#DCE3EE;counter-increment:s}
+.steps li::before{content:counter(s);width:26px;height:26px;flex-shrink:0;border-radius:13px;background:#F2A33A;color:#10213A;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.bigbtn{height:54px;border-radius:16px;border:0;background:#F2A33A;color:#10213A;font-size:17px;font-weight:700;width:100%}
+.ghostbtn{height:48px;border-radius:14px;border:1px solid #C9D3E3;background:transparent;color:#FFFFFF;font-size:15px;font-weight:600;width:100%}
+
+/* Saved screen */
+#saved{background:#0B1420}
+#saved .wrap{align-items:center;justify-content:center;text-align:center;gap:14px;padding:32px 28px calc(env(safe-area-inset-bottom) + 32px)}
+.check{width:120px;height:120px;border-radius:60px;background:#173D33;display:flex;align-items:center;justify-content:center;transform:scale(.4);opacity:0}
+#saved.on .check{animation:pop .6s cubic-bezier(.2,1.4,.4,1) .15s forwards}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+.check path{stroke-dasharray:60;stroke-dashoffset:60}
+#saved.on .check path{animation:draw .5s ease .55s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.savedlabel{font-size:18px;color:#C9D3E3;margin-top:8px}
+.savedamt{font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;color:#6FD3AE;line-height:1}
+.savedsub{font-size:14px;color:#A9B6C9;max-width:310px;line-height:1.45;margin:4px 0 0}
+.savedlabel{font-weight:600;color:#FFFFFF}
+.savedper{font-size:15px;color:#9AA8BC;margin-top:-6px}
+.ledger{position:relative;width:100%;max-width:320px;background:#F7F5EF;color:#1D2633;border-radius:4px 4px 0 0;padding:18px 20px 20px;margin-top:10px;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.ledger::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(-45deg,transparent 6px,#F7F5EF 0) 0 0/12px 8px,linear-gradient(45deg,transparent 6px,#F7F5EF 0) 0 0/12px 8px}
+.lrow{display:grid;grid-template-columns:1fr 22px auto;align-items:baseline;column-gap:6px;padding:4px 0;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.lrow.in{opacity:1;transform:none}
+.lrow .ll{font-size:12px;color:#5B6676;line-height:1.3}
+.lrow .sg{font-family:'Courier New',monospace;font-size:24px;font-weight:700;text-align:right;color:#1E7A57}
+.lrow .nm{font-family:'Courier New',monospace;font-size:24px;font-weight:700;text-align:right;white-space:nowrap;min-width:9ch}
+.lrow.add .nm{color:#1E7A57}
+.lsep{border-top:5px double #1D2633;margin:6px 0 4px auto;width:62%}
+.lrow.total .ll{font-weight:700;color:#1D2633;font-size:13px}
+.lrow.total .nm{font-size:28px;color:#1E7A57}
+.savedsub b{color:#F2A33A}
+#saved .bigbtn{margin-top:22px;max-width:340px}
+.cancelled .cinfo .o,.cancelled .cinfo .warn{display:none}
+.donetext{font-size:13px;font-weight:600;color:#6FD3AE}
+.card.cancelled{animation:rise .5s ease forwards !important;opacity:1}
+.card.cancelled .price{text-decoration:line-through;color:#6E7D93}
+
+/* Add screen */
+.field{display:flex;flex-direction:column;gap:8px}
+.field label,.field .lbl{font-size:13px;font-weight:600;color:#9AA8BC}
+.field input{height:50px;border-radius:12px;border:1px solid #22324A;background:#17243A;color:#EEF2F7;padding:0 14px;font-size:16px;color-scheme:dark}
+.field input::placeholder{color:#5E6E86}
+.seg{display:flex;gap:4px;background:#17243A;border-radius:12px;padding:4px}
+.seg button{flex:1;height:42px;border:0;border-radius:9px;background:transparent;color:#9AA8BC;font-size:14px;font-weight:600}
+.seg button.on{background:#F2A33A;color:#10213A}
+.newcard{box-shadow:0 0 0 2px rgba(111,211,174,.6)}
+
+/* Alternatives as switch buttons */
+.alt{width:100%;text-align:left;color:#EEF2F7;font:inherit;cursor:pointer}
+.alt .right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.alt .switch{font-size:13px;font-weight:700;color:#F2A33A}
+
+/* Process screen */
+#process{background:#0B1420}
+#process .wrap{padding:calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 32px);gap:22px}
+.ptitle{margin:0;font-size:22px;font-weight:700;line-height:1.25}
+.psub{font-size:14px;color:#9AA8BC;display:flex;align-items:center;gap:6px;margin-top:-12px}
+.pbar{height:8px;border-radius:4px;background:#1E3556;overflow:hidden}
+.pfill{height:8px;width:0;border-radius:4px;background:#F2A33A;transition:width .6s ease}
+.pct{font-family:'Space Grotesk',sans-serif;font-size:15px;color:#F2A33A;font-weight:700;margin-top:-12px;text-align:right}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plist li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;font-size:15px;color:#5E6E86;transition:background .3s,color .3s}
+.plist li.active{background:#17243A;color:#FFFFFF}
+.plist li.done{color:#C9D3E3}
+.dot{width:28px;height:28px;flex-shrink:0;border-radius:14px;border:2px solid #2C3D57;display:flex;align-items:center;justify-content:center}
+.plist li.active .dot{border-color:#2C3D57;border-top-color:#F2A33A;animation:spin .8s linear infinite}
+.plist li.done .dot{border-color:#6FD3AE;background:#173D33;animation:none}
+.plist li.done .dot::after{content:"";width:10px;height:5px;border-left:2.5px solid #6FD3AE;border-bottom:2.5px solid #6FD3AE;transform:rotate(-45deg) translate(1px,-1px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pdone{font-size:16px;font-weight:700;color:#6FD3AE;text-align:center;opacity:0;transition:opacity .4s}
+.pdone.show{opacity:1}
+
+/* Home header buttons and nav */
+.listhead > div{display:flex;gap:8px}
+.scanbtn{height:40px;padding:0 14px;border-radius:20px;border:1px solid #C9D3E3;background:transparent;color:#FFFFFF;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+.scanbtn[disabled]{opacity:.5}
+nav button{background:none;border:0;color:inherit;font:inherit;height:100%;padding:0 6px}
+nav button.act{color:#FFFFFF;font-weight:700}
+.sumcard{flex-direction:column;align-items:stretch;gap:12px;cursor:pointer}
+.sumhead{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;color:#FFFFFF}
+.seeall{font-size:14px;font-weight:600;color:#F2A33A}
+.sumcard .totals .m{font-size:32px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qa{height:64px;border-radius:14px;border:1px solid #2C3D57;background:#17243A;color:#FFFFFF;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.qa.add{background:#F2A33A;border-color:#F2A33A;color:#10213A}
+.qa[disabled]{opacity:.5}
+.badge.r{background:#4A1F1F;color:#FF8A7A}
+.rtext{font-size:13px;font-weight:600;color:#FF8A7A}
+.card.urgentred{cursor:pointer;animation:rise .5s ease forwards,redglow 2.2s ease-in-out .6s infinite !important}
+@keyframes redglow{0%,100%{box-shadow:0 0 0 0 rgba(255,138,122,0)}50%{box-shadow:0 0 0 3px rgba(255,138,122,.55),0 0 14px 2px rgba(255,138,122,.3)}}
+.found li.urgentli{box-shadow:0 0 0 2px rgba(255,138,122,.6)}
+.found li.urgentli .fp{color:#FF8A7A}
+.savedline{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;color:#6FD3AE;margin-top:-4px}
+.savedline b{font-weight:700}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-6px}
+.hstats div{background:#1A2D4A;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.hstats span{font-size:12px;color:#C9D3E3}
+.hstats b{font-family:'Space Grotesk',sans-serif;font-size:19px;color:#FFFFFF}
+.hstats b.g2{color:#6FD3AE}
+.cta[disabled]{opacity:.6}
+.foundtag{font-size:11px;font-weight:700;color:#10213A;background:#7FB2FF;border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+
+/* Email scan */
+#scan .wrap{gap:18px}
+.mailicon{width:64px;height:64px;border-radius:18px;background:#17243A;display:flex;align-items:center;justify-content:center}
+.scanstat{display:flex;justify-content:space-between;font-size:14px;color:#9AA8BC}
+.scanstat b{color:#FFFFFF;font-family:'Space Grotesk',sans-serif}
+.found{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.found li{display:flex;align-items:center;gap:12px;background:#17243A;border-radius:14px;padding:12px 14px;animation:rise .4s ease both}
+.found li .badge{width:38px;height:38px;font-size:13px}
+.found li .fi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.found li .fi b{font-size:15px}
+.found li .fi span{font-size:12px;color:#9AA8BC}
+.found li .fp{font-weight:700;font-size:14px}
+.summary{background:#10213A;border:1px solid #2C3D57;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;animation:rise .5s ease both}
+.summary .big{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:#F2A33A}
+.summary p{margin:0;font-size:14px;color:#C9D3E3;line-height:1.45}
+
+/* Subscriptions overview */
+.totals{display:flex;flex-direction:column;gap:4px}
+.totals .m{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:#F2A33A;line-height:1.1}
+.totals .y{font-size:15px;color:#C9D3E3}
+.stack2{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;background:#1E3556}
+.stack2 div{height:100%;transition:width .6s ease}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.legend div{display:flex;align-items:center;gap:8px;font-size:13px;color:#C9D3E3}
+.legend i{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.legend b{margin-left:auto;color:#FFFFFF;font-weight:600}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #22324A}
+.srow:first-of-type{border-top:0}
+.srow .badge{width:40px;height:40px;font-size:13px}
+.srow .si{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.srow .si b{font-size:15px}
+.srow .si span{font-size:12px;color:#9AA8BC}
+.srow .sp{text-align:right;display:flex;flex-direction:column;gap:2px}
+.srow .sp b{font-size:15px}
+.srow .sp span{font-size:12px;color:#9AA8BC}
+.srow.off .si b,.srow.off .sp b{color:#6E7D93;text-decoration:line-through}
+.srow.off .si span{color:#6FD3AE}
+
+/* Receipt camera */
+#cam{background:#05080D}
+#cam .wrap{position:relative;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 24px);gap:14px;overflow:hidden}
+.viewfinder{flex:1;position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3B2A1C,#1C130C 70%);display:flex;align-items:center;justify-content:center;min-height:0}
+.corner{position:absolute;width:34px;height:34px;border:3px solid #F2A33A}
+.c1{top:16px;left:16px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}.c2{top:16px;right:16px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.c3{bottom:16px;left:16px;border-right:0;border-top:0;border-radius:0 0 0 10px}.c4{bottom:16px;right:16px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.receipt{position:relative;width:236px;background:#F7F5EF;color:#2A2A2A;font-family:'Courier New',monospace;font-size:10.5px;line-height:1.45;padding:16px 14px 20px;transform:rotate(-2.5deg);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(-45deg,transparent 6px,#F7F5EF 0) 0 0/12px 8px,linear-gradient(45deg,transparent 6px,#F7F5EF 0) 0 0/12px 8px}
+.receipt .c{text-align:center}
+.receipt .r{display:flex;justify-content:space-between}
+.receipt .ln{border-top:1px dashed #999;margin:6px 0}
+.receipt b{font-weight:700}
+.hl{position:relative;border-radius:3px;transition:background .3s,box-shadow .3s}
+.hl.on{background:rgba(242,163,58,.25);box-shadow:0 0 0 2px #F2A33A}
+.hl .chip{position:absolute;right:-6px;top:-13px;background:#F2A33A;color:#10213A;font-family:Inter,sans-serif;font-size:9px;font-weight:700;padding:1px 6px;border-radius:6px;opacity:0;transition:opacity .3s}
+.hl.on .chip{opacity:1}
+.scanline{position:absolute;left:8%;right:8%;height:70px;margin-top:-35px;top:8%;opacity:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(242,163,58,0),rgba(242,163,58,.28) 46%,#F2A33A 50%,rgba(242,163,58,.28) 54%,rgba(242,163,58,0));filter:drop-shadow(0 0 10px rgba(242,163,58,.7))}
+.viewfinder.reading .receipt{filter:brightness(1.05)}
+.camhint.busy{color:#F2A33A;font-weight:600;animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+.viewfinder.reading .scanline{animation:sweep 1s ease-in-out 3 alternate forwards;opacity:1}
+@keyframes sweep{from{top:10%}to{top:90%}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flash .45s ease}
+@keyframes flash{0%{opacity:0}20%{opacity:.95}100%{opacity:0}}
+.camhint{text-align:center;font-size:14px;color:#C9D3E3;min-height:20px}
+.shutter{align-self:center;width:76px;height:76px;border-radius:38px;border:4px solid #FFFFFF;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.shutter span{width:58px;height:58px;border-radius:29px;background:#FFFFFF;transition:transform .15s}
+.shutter:active span{transform:scale(.9)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#121D2E;border-radius:24px 24px 0 0;padding:20px 22px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;gap:12px;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.9,.3,1);box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+.sheet.show{transform:none}
+.sheet h2{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0;border-top:1px solid #22324A}
+.kv span{color:#9AA8BC}.kv b{text-align:right}
+.kv .good{color:#6FD3AE}.kv .muted{color:#9AA8BC;font-weight:600}
+
+/* Demo mode */
+.demopill{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:14px;z-index:20;height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#DCE3EE;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.demobadge{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 86px);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);left:50%;transform:translateX(-50%);z-index:30;background:rgba(242,163,58,.95);color:#10213A;font-size:12px;font-weight:700;padding:6px 12px;border-radius:14px;pointer-events:none;display:none}
+.demobadge.on{display:block}
+.finger{position:fixed;z-index:40;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:23px;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.9);pointer-events:none;opacity:0;transform:scale(1.4)}
+.finger.tap{animation:tap .55s ease forwards}
+@keyframes tap{0%{opacity:0;transform:scale(1.4)}40%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1.1)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 120 120">
+    <path d="M105.3 68 A46 46 0 1 1 75.7 16.8" fill="none" stroke="#F2A33A" stroke-width="11" stroke-linecap="round"/>
+    <polygon points="90,22 69,27.5 77.5,4.5" fill="#F2A33A" stroke="#F2A33A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60 36 V60 L76 70" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- 1. Lock screen with notifications -->
+<section class="screen on" id="lock" aria-label="Lock screen">
+  <div class="wrap">
+    <div class="date" id="date">Monday, October 19</div>
+    <div class="time" id="time">7:02</div>
+    <div class="stack">
+      <button class="notif second" id="n1" aria-label="Open DueSoon: streaming plan renews in 3 days">
+        <div class="appicon"><svg width="30" height="30"><use href="#mark"/></svg></div>
+        <div class="ntext">
+          <div class="nrow"><b style="font-size:14px">Streaming plan renews in 3 days</b><span>2m ago</span></div>
+          <div class="nbody" style="font-size:13px">$20.99 will be charged. Still watching?</div>
+        </div>
+      </button>
+      <button class="notif main" id="n2" aria-label="Open DueSoon: photo editor trial ends in 5 days">
+        <div class="appicon"><svg width="30" height="30"><use href="#mark"/></svg></div>
+        <div class="ntext">
+          <div class="nrow"><b>DueSoon</b><span>now</span></div>
+          <div class="ntitle">Photo editor trial ends in 5 days</div>
+          <div class="nbody">It becomes a $179.88 annual charge, billed all at once. Tap to see how to cancel.</div>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<button class="demopill" id="demoBtn" aria-label="Start demo mode"><svg width="12" height="12" viewBox="0 0 24 24" fill="#DCE3EE" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Demo</button>
+<div class="demobadge" id="demoBadge">DEMO MODE · tap anywhere to stop</div>
+<div class="finger" id="finger"></div>
+
+<!-- 2. Splash / loading -->
+<section class="screen" id="splash" aria-label="Loading">
+  <div class="wrap">
+    <svg class="logo-big" viewBox="0 0 120 120" role="img" aria-label="DueSoon logo"><use href="#mark"/></svg>
+    <div style="text-align:center">
+      <h1 class="brand">Due<span>Soon</span></h1>
+      <p class="tag">Know before you pay.</p>
+    </div>
+    <div class="loader">
+      <div class="track"><div class="fill"></div></div>
+      <small>Checking your renewals…</small>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Home -->
+<section class="screen" id="home" aria-label="DueSoon home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hbar">
+        <button class="wordmark" id="restart" aria-label="DueSoon, restart demo"><svg width="36" height="36"><use href="#mark"/></svg><span>DueSoon</span></button>
+        <button class="bell" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button>
+      </div>
+      <div class="save">
+        <small id="hBigLbl">You could save</small>
+        <strong id="hToReview">$312 / year</strong>
+        <small id="hReviewLbl">3 subscriptions you haven't used in 60 days</small>
+      </div>
+      <button class="cta" id="heroCta" data-open="photo">Review savings</button>
+      <div class="savedline" id="hSavedLine" hidden><span>Saved so far: <b id="hYearSaved">$0.00</b></span><span>This month: <b id="hMonthSaved">$0.00</b></span></div>
+    </div>
+    <div class="list">
+      <div class="card sumcard" id="homeSum" role="button" tabindex="0" aria-label="Your subscriptions. Open the full list">
+        <div class="sumhead"><span>Your subscriptions</span><span class="seeall">See all &rsaquo;</span></div>
+        <div class="totals"><small style="font-size:13px;color:#9AA8BC" id="hCount"></small><div class="m" id="hMonth"></div><div class="y" id="hYear"></div></div>
+        <div class="stack2" id="hBar"></div>
+        <div class="legend" id="hLegend"></div>
+      </div>
+      <div class="listhead"><h2>Due soon</h2></div>
+      <div class="actions"><button class="qa" id="scanOpen" aria-label="Check my email for subscriptions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Scan email</button><button class="qa" id="rcptOpen" aria-label="Take a picture of a receipt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Scan receipt</button><button class="qa add" id="addOpen" aria-label="Add subscription"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10213A" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      <div class="card">
+        <div class="badge o">TV</div>
+        <div class="cinfo"><b>Streaming plan</b><span class="o">Renews in 3 days</span></div>
+        <span class="price">$20.99</span>
+      </div>
+      <div class="card urgent" id="photoCard" data-open="photo" role="button" tabindex="0" aria-label="Photo editor free trial, starts charging in 5 days. Open details">
+        <div class="badge o">FT</div>
+        <div class="cinfo"><b>Photo editor free trial</b><span class="o">Starts charging in 5 days</span>
+          <span class="warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Annual plan: billed all at once</span>
+          <span class="donetext" hidden>Cancelled: $179.88 saved</span></div>
+        <span class="price">$179.88/yr</span>
+      </div>
+      <div class="card col" id="gymCard">
+        <span class="gymtext">Gym membership: $49.99/mo, not used in 2 months</span>
+        <span class="donetext" hidden>Gym membership cancelled: $599.88 a year saved</span>
+        <div class="btns"><button class="b1" data-open="gym">Cheaper option</button><button class="b2" data-open="gym">How to cancel</button></div>
+      </div>
+    </div>
+    <nav><button class="act" aria-current="page">Home</button><button id="subsOpen">Subscriptions</button><button>Warranties</button><button>Receipts</button></nav>
+  </div>
+</section>
+
+<!-- 4. Detail: cheaper alternatives and how to cancel -->
+<section class="screen page" id="detail" aria-label="Subscription details">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="back" data-back aria-label="Back to home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button>
+      <h1>Details</h1>
+    </div>
+    <div class="panel">
+      <div class="dhead">
+        <div class="badge o" id="dBadge">FT</div>
+        <div><div class="dname" id="dName"></div><div class="dstatus" id="dStatus"></div></div>
+      </div>
+      <div class="dprice" id="dPrice"></div>
+      <div class="dnote" id="dNote"></div>
+    </div>
+    <div class="panel">
+      <h2>Cheaper alternatives</h2>
+      <div id="dAlts" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <button class="bigbtn" id="cancelAuto">Cancel it for me</button>
+    <div class="panel">
+      <h2 id="selfHead">Or cancel it yourself</h2>
+      <ol class="steps" id="dSteps"></ol>
+      <button class="ghostbtn" id="cancelBtn" style="margin-top:6px">I cancelled it myself</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4b. Simulated cancel or switch process -->
+<section class="screen" id="process" aria-label="Working on it">
+  <div class="wrap">
+    <h1 class="ptitle" id="pTitle"></h1>
+    <div class="psub"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA8BC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure connection. Your password is never stored.</div>
+    <div class="pbar"><div class="pfill" id="pFill"></div></div>
+    <div class="pct" id="pPct">0%</div>
+    <ul class="plist" id="pList"></ul>
+    <div class="pdone" id="pDone">All done</div>
+  </div>
+</section>
+
+<!-- 5. Savings moment -->
+<section class="screen" id="saved" aria-label="Money saved">
+  <div class="wrap">
+    <div class="check"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 33 l11 11 l22 -24" fill="none" stroke="#6FD3AE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="savedlabel" id="savedTitle"></div>
+    <div class="savedamt" id="savedAmt">+$0.00</div>
+    <div class="savedper" id="savedPer"></div>
+    <div class="ledger" id="ledger" aria-label="Savings breakdown"></div>
+    <p class="savedsub" id="savedSub"></p>
+    <button class="bigbtn" data-back>Back to home</button>
+  </div>
+</section>
+
+<!-- 6. Add subscription -->
+<section class="screen page" id="add" aria-label="Add subscription">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="back" data-back aria-label="Back to home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button>
+      <h1>Add to DueSoon</h1>
+    </div>
+    <div class="field"><span class="lbl">Type</span>
+      <div class="seg" id="segType"><button class="on" data-v="subscription">Subscription</button><button data-v="warranty">Warranty</button><button data-v="reminder">Reminder</button></div>
+    </div>
+    <div class="field"><label for="fName">Name</label><input id="fName" type="text" placeholder="Music streaming" autocomplete="off"></div>
+    <div class="field" id="priceField"><label for="fPrice">Price</label><input id="fPrice" type="text" inputmode="decimal" placeholder="11.99"></div>
+    <div class="field" id="billField"><span class="lbl">Billing</span>
+      <div class="seg" id="segBill"><button class="on" data-v="mo">Monthly</button><button data-v="yr">Yearly</button></div>
+    </div>
+    <div class="field"><label for="fDate" id="dateLbl">Next renewal date</label><input id="fDate" type="date"></div>
+    <div class="field"><span class="lbl">Remind me</span>
+      <div class="seg" id="segRemind"><button data-v="1">1 day before</button><button class="on" data-v="3">3 days</button><button data-v="7">7 days</button></div>
+    </div>
+    <button class="bigbtn" id="saveBtn" style="margin-top:8px">Save</button>
+  </div>
+</section>
+
+<!-- 7. Email scan -->
+<section class="screen page" id="scan" aria-label="Checking your email">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="back" data-back aria-label="Back to home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button>
+      <h1 id="scanTitle">Checking your email</h1>
+    </div>
+    <div class="psub" style="margin-top:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA8BC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Read only, with your permission. DueSoon only looks at receipts and billing emails.</div>
+    <div class="pbar"><div class="pfill" id="sFill"></div></div>
+    <div class="scanstat"><span id="sPhase">Connecting to your inbox</span><span><b id="sCount">0</b> emails checked</span></div>
+    <ul class="found" id="sFound"></ul>
+    <div id="sSummary"></div>
+  </div>
+</section>
+
+<!-- 8. Subscriptions overview -->
+<section class="screen page" id="subs" aria-label="Your subscriptions">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="back" data-back aria-label="Back to home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button>
+      <h1>Your subscriptions</h1>
+    </div>
+    <div class="panel">
+      <div class="totals"><small style="font-size:14px;color:#9AA8BC" id="oCount"></small><div class="m" id="oMonth"></div><div class="y" id="oYear"></div></div>
+      <div class="stack2" id="oBar"></div>
+      <div class="legend" id="oLegend"></div>
+    </div>
+    <div class="panel">
+      <h2>Active</h2>
+      <div id="oActive"></div>
+    </div>
+    <div class="panel" id="oOffPanel">
+      <h2>Cancelled or switched</h2>
+      <div id="oOff"></div>
+      <div style="font-size:15px;font-weight:700;color:#6FD3AE" id="oSaved"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Receipt and warranty capture -->
+<section class="screen" id="cam" aria-label="Scan a receipt">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="back" data-back aria-label="Back to home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button>
+      <h1>Scan a receipt</h1>
+    </div>
+    <div class="viewfinder" id="vf">
+      <div class="receipt" aria-hidden="true">
+        <div class="c hl" data-f="store"><b>CITYTECH ELECTRONICS</b><span class="chip">Store</span></div>
+        <div class="c">123 Main St, Brampton ON</div>
+        <div class="c hl" data-f="date">Date: <span id="rDate"></span><span class="chip">Date</span></div>
+        <div class="ln"></div>
+        <div class="r hl" data-f="item"><span>15" Laptop</span><span>1,299.99</span><span class="chip">Item</span></div>
+        <div class="r"><span>Laptop sleeve</span><span>29.99</span></div>
+        <div class="ln"></div>
+        <div class="r"><span>SUBTOTAL</span><span>1,329.98</span></div>
+        <div class="r"><span>HST 13%</span><span>172.90</span></div>
+        <div class="r hl" data-f="total"><b>TOTAL</b><b>1,502.88</b><span class="chip">Total</span></div>
+        <div class="ln"></div>
+        <div class="c">Returns within 30 days</div>
+        <div class="c hl" data-f="warranty">Manufacturer warranty: 1 year<span class="chip">Warranty</span></div>
+        <div class="c" style="margin-top:6px">THANK YOU</div>
+      </div>
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      <div class="scanline"></div>
+      <div class="flash" id="flash"></div>
+    </div>
+    <div class="camhint" id="camHint">Line up the receipt inside the frame</div>
+    <button class="shutter" id="shutter" aria-label="Take picture"><span></span></button>
+    <div class="sheet" id="sheet" role="dialog" aria-label="Receipt details">
+      <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6FD3AE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Receipt read</h2>
+      <div class="kv"><span>Item</span><b>15" Laptop, $1,299.99</b></div>
+      <div class="kv"><span>Store</span><b>CityTech Electronics</b></div>
+      <div class="kv"><span>Purchased</span><b id="kPurch"></b></div>
+      <div class="kv"><span>Return window</span><b class="muted" id="kReturn"></b></div>
+      <div class="kv"><span>Warranty</span><b class="good" id="kWarr"></b></div>
+      <button class="bigbtn" id="rcptSave" style="margin-top:6px">Save receipt and warranty</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var lock=document.getElementById('lock'), splash=document.getElementById('splash'), home=document.getElementById('home');
+  var n1=document.getElementById('n1'), n2=document.getElementById('n2');
+  var timers=[];
+
+  function clock(){
+    var d=new Date();
+    var h=d.getHours()%12||12, m=('0'+d.getMinutes()).slice(-2);
+    document.getElementById('time').textContent=h+':'+m;
+    document.getElementById('date').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  }
+  clock(); setInterval(clock,15000);
+
+  var detail=document.getElementById('detail'), saved=document.getElementById('saved'), add=document.getElementById('add');
+  var all=[lock,splash,home,detail,saved,add];
+  function show(el){
+    all.forEach(function(s){ s.classList.toggle('on', s===el); });
+    if(el.classList.contains('page')) el.scrollTop=0;
+    if(el===home&&typeof renderHomeSum==='function'&&subs&&subs.length){ renderHomeSum(); renderHero(); }
+    var db=document.getElementById('demoBtn'); if(db) db.style.display=(el===lock&&!demoOn)?'':'none';
+  }
+
+  // ---------- Detail, cancel and savings ----------
+  function dateIn(days){ var d=new Date(); d.setDate(d.getDate()+days); return d.toLocaleDateString('en-CA',{month:'short',day:'numeric'}); }
+  var warnIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
+  // Each action: steps shown on the progress screen, then the result screen text.
+  var items={
+    photo:{badge:'FT',name:'Photo editor free trial',status:'Starts charging in 5 days',price:'$179.88 / year',
+      note:'Annual plan: the full year is billed at once',
+      steps:function(){return ['Open the photo editor app and go to Account.','Tap Plans and billing, then Manage subscription.','Choose Cancel free trial before '+dateIn(5)+'.','Keep the confirmation email. DueSoon saves it for you automatically.'];},
+      cancel:{title:'Cancelling your photo editor trial',
+        steps:['Signing in to your photo editor account','Finding your free trial','Cancelling before the yearly charge','Getting your cancellation receipt','Saving the receipt to DueSoon'],
+        head:'Photo editor trial cancelled',month:179.88,short:'Photo editor trial',per:'saved a year',label:'You just saved',amount:179.88,done:'Cancelled: $179.88 saved',effect:{state:'cancelled'},
+        sub:'That one cancellation pays for DueSoon Premium <b>3 times over</b>. Your receipt is saved.'},
+      alts:[
+        {name:'Monthly plan',desc:'$14.99 a month, cancel anytime',tag:'No big charge',
+          act:{title:'Switching you to the monthly plan',
+            steps:['Signing in to your photo editor account','Finding your free trial','Switching from yearly to monthly billing','Confirming the new price: $14.99 a month','Saving the receipt to DueSoon'],
+            head:'Switched to the monthly plan',month:164.89,short:'Photo editor, no yearly charge',per:'charge avoided today',label:'You avoided a charge of',amount:179.88,done:'Switched to monthly: $14.99/mo',effect:{state:'switched',price:14.99,period:'mo',note:'Switched to monthly'},
+            sub:'You will pay <b>$14.99 a month</b> instead, and DueSoon will remind you before each charge.'}},
+        {name:'Free photo editor',desc:'Basic edits, crop, and filters',tag:'Save $179.88',
+          act:{title:'Switching you to a free photo editor',
+            steps:['Signing in to your photo editor account','Cancelling your free trial','Getting your cancellation receipt','Finding a free editor with the tools you used','Saving everything to DueSoon'],
+            head:'Switched to a free photo editor',month:179.88,short:'Photo editor, free app',per:'saved a year',label:'You just saved',amount:179.88,done:'Switched to a free editor: $179.88 saved',effect:{state:'cancelled'},
+            sub:'Your trial is cancelled and a <b>free editor</b> is ready to download.'}}
+      ]},
+    ins:{badge:'MI',name:'Medical insurance',status:'Policy cancelled for a missed payment',price:'$168.00 / month',
+      note:'Renew within 10 days to avoid a gap in coverage',
+      autoLabel:'Renew it for me',selfHead:'Or renew it yourself',selfLabel:'I renewed it myself',
+      steps:function(){return ['Call your insurer or open their app before '+dateIn(10)+'.','Pay the missed $168.00 payment.','Ask them to reinstate the same policy with no gap in coverage.','Turn on automatic payments so this does not happen again.'];},
+      cancel:{title:'Renewing your medical insurance',
+        steps:['Signing in to your insurance account','Finding your cancelled policy','Paying the missed $168.00 payment','Reinstating your coverage','Saving the new policy to DueSoon'],
+        head:'Medical insurance renewed',noSave:true,big:'Covered',per:'No gap in your coverage',amount:0,done:'Renewed: coverage restored',
+        sub:'Your policy is active again, and DueSoon will remind you before every payment.'},
+      alts:[
+        {name:'Cheaper quote',desc:'Same coverage, another insurer, $142 a month',tag:'Save $312/yr',
+          act:{title:'Switching your medical insurance',
+            steps:['Comparing quotes for the same coverage','Starting a new policy at $142 a month','Confirming there is no gap in coverage','Getting your new policy documents','Saving the policy to DueSoon'],
+            head:'Switched to a cheaper insurer',month:26.00,short:'Medical insurance, cheaper quote',per:'saved a year',amount:312,done:'Switched insurer: $312 a year saved',
+            sub:'Same coverage, <b>$26 less every month</b>, and no gap.'}},
+        {name:'Higher deductible',desc:'Same insurer, $155 a month',tag:'Save $156/yr',
+          act:{title:'Updating your medical insurance',
+            steps:['Signing in to your insurance account','Paying the missed payment','Raising your deductible','Confirming the new price: $155 a month','Saving the new policy to DueSoon'],
+            head:'Renewed with a higher deductible',month:13.00,short:'Medical insurance, higher deductible',per:'saved a year',amount:156,done:'Renewed: $156 a year saved',
+            sub:'Coverage is back, and you pay <b>$13 less every month</b>.'}}
+      ]},
+    gym:{badge:'GM',name:'Gym membership',status:'Not used in 2 months',price:'$49.99 / month',
+      note:'You have paid $99.98 for visits you did not make',
+      steps:function(){return ['Check your contract for a notice period, often 30 days.','Send a cancellation request through the gym app or at the front desk.','Ask for written confirmation of the cancellation.','DueSoon will remind you to check that the last charge stops.'];},
+      cancel:{title:'Cancelling your gym membership',
+        steps:['Signing in to your gym account','Finding your membership','Sending your cancellation request','Getting written confirmation','Saving the receipt to DueSoon'],
+        head:'Gym membership cancelled',month:49.99,short:'Gym membership',per:'saved a year',label:'You just saved',amount:599.88,done:'Cancelled: $599.88 a year saved',effect:{state:'cancelled'},
+        sub:'That is <b>$599.88 a year</b> back in your pocket. Enough to upgrade your next vacation.'},
+      alts:[
+        {name:'Pay per visit',desc:'About $12 a visit when you go',tag:'Pay only when used',
+          act:{title:'Switching you to pay per visit',
+            steps:['Signing in to your gym account','Finding your membership','Switching to pay per visit','Confirming the new price: about $12 a visit','Saving the receipt to DueSoon'],
+            head:'Switched to pay per visit',month:37.99,short:'Gym, pay per visit (estimate)',per:'saved a year, estimated',label:'You could save up to',amount:455.88,done:'Switched to pay per visit',effect:{state:'switched',price:12,period:'mo',note:'Pay per visit, about 1 visit a month'},
+            sub:'At one visit a month you would pay about <b>$144 a year</b> instead of $599.88.'}},
+        {name:'Community centre gym',desc:'Same workouts nearby, $19.99 a month',tag:'Save $360/yr',
+          act:{title:'Moving you to a community centre gym',
+            steps:['Signing in to your gym account','Sending your cancellation request','Getting written confirmation','Signing you up at the community centre, $19.99 a month','Saving everything to DueSoon'],
+            head:'Switched to a community centre gym',month:30.00,short:'Gym, community centre',per:'saved a year',amount:360.00,done:'Switched to community centre, $19.99/mo',effect:{state:'switched',price:19.99,period:'mo',note:'Community centre, $19.99 a month'},
+            sub:'Same workouts nearby for <b>$30 less every month</b>.'}}
+      ]}
+  };
+  var current=null, cancelled={};
+  function openDetail(key){
+    current=key; var it=items[key];
+    document.getElementById('dBadge').textContent=it.badge;
+    document.getElementById('dBadge').className='badge '+(key==='ins'?'r':'o');
+    document.getElementById('dStatus').style.color=key==='ins'?'#FF8A7A':'';
+    document.getElementById('dName').textContent=it.name;
+    document.getElementById('dStatus').textContent=it.status;
+    document.getElementById('dPrice').textContent=it.price;
+    document.getElementById('dNote').innerHTML=warnIcon+'<span></span>';
+    document.getElementById('dNote').lastChild.textContent=it.note;
+    var alts=document.getElementById('dAlts'); alts.innerHTML='';
+    it.alts.forEach(function(a,i){
+      var row=document.createElement('button'); row.className='alt';
+      row.innerHTML='<div><b></b><span></span></div><div class="right"><em class="tag2"></em><span class="switch">Switch</span></div>';
+      row.querySelector('b').textContent=a.name; row.querySelector('div span').textContent=a.desc; row.querySelector('em').textContent=a.tag;
+      row.querySelector('em').style.fontStyle='normal';
+      row.setAttribute('aria-label','Switch to '+a.name);
+      row.disabled=!!cancelled[key]; if(cancelled[key]) row.style.opacity=.5;
+      row.addEventListener('click',function(){ runProcess(a.act); });
+      alts.appendChild(row);
+    });
+    var steps=document.getElementById('dSteps'); steps.innerHTML='';
+    it.steps().forEach(function(s){ var li=document.createElement('li'); li.textContent=s; steps.appendChild(li); });
+    var auto=document.getElementById('cancelAuto'), btn=document.getElementById('cancelBtn');
+    auto.textContent=cancelled[key]?'Already taken care of':(it.autoLabel||'Cancel it for me');
+    btn.textContent=it.selfLabel||'I cancelled it myself';
+    document.getElementById('selfHead').textContent=it.selfHead||'Or cancel it yourself';
+    [auto,btn].forEach(function(b){ b.disabled=!!cancelled[key]; b.style.opacity=cancelled[key]?.5:1; });
+    show(detail);
+  }
+  function countUp(el,target,prefix){
+    prefix=prefix||'$';
+    var start=performance.now(), dur=1100;
+    function step(t){ var p=Math.min(1,(t-start)/dur); p=1-Math.pow(1-p,3); el.textContent=prefix+money2(target*p); if(p<1) requestAnimationFrame(step); }
+    el.textContent=prefix+'0.00'; requestAnimationFrame(step);
+  }
+  function money2(n){ return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  var potential={photo:179.88,gym:599.88,ins:312};
+  function renderHero(){
+    var m=0,y=0; for(var k in cancelled){ m+=cancelled[k].month||0; y+=cancelled[k].amount||0; }
+    var mainLeft=['photo','gym'].filter(function(k){ return !cancelled[k]; });
+    var extraLeft=(typeof scanned!=='undefined'&&scanned&&!cancelled.ins)?['ins']:[];
+    var lbl=document.getElementById('hBigLbl'), big=document.getElementById('hToReview'), sub=document.getElementById('hReviewLbl'), line=document.getElementById('hSavedLine');
+    document.getElementById('hMonthSaved').textContent='$'+money2(m);
+    document.getElementById('hYearSaved').textContent='$'+money2(y);
+    if(mainLeft.length){
+      // Still something to review: show the potential, plus what is saved so far.
+      lbl.textContent='You could save'; big.textContent='$312 / year'; big.style.color='';
+      sub.textContent="3 subscriptions you haven't used in 60 days";
+      line.hidden=y<=0;
+    } else {
+      // Nothing left: the big number becomes what was saved this year.
+      lbl.textContent='You saved this year'; big.textContent='$'+money2(y); big.style.color='#6FD3AE';
+      sub.textContent='This month: $'+money2(m)+' · all caught up';
+      line.hidden=true;
+    }
+    var left=mainLeft.concat(extraLeft), c=document.getElementById('heroCta');
+    if(left.length){ c.setAttribute('data-open',left[0]); c.textContent='Review savings'; }
+    else { c.removeAttribute('data-open'); c.textContent='See your subscriptions'; }
+  }
+  function totalSaved(){ var t=0; for(var k in cancelled) t+=cancelled[k].amount; return t; }
+  function finish(act){
+    var key=current, before=totalSaved(); cancelled[key]=act; buzz();
+    var L0=document.getElementById('ledger'); L0.hidden=!!act.noSave;
+    if(act.noSave){
+      document.getElementById('savedTitle').textContent=act.head;
+      document.getElementById('savedPer').textContent=act.per;
+      document.getElementById('savedSub').innerHTML=act.sub;
+      document.getElementById('savedAmt').textContent=act.big;
+      show(saved); markCancelled(key,act.done); return;
+    }
+    var after=before+act.amount;
+    document.getElementById('savedTitle').textContent=act.head;
+    document.getElementById('savedPer').textContent=act.per;
+    document.getElementById('savedSub').innerHTML=act.sub;
+    var L=document.getElementById('ledger');
+    L.innerHTML=
+      '<div class="lrow"><span class="ll">Already saved</span><span class="sg"></span><span class="nm">$'+money2(before)+'</span></div>'+
+      '<div class="lrow add"><span class="ll"></span><span class="sg">+</span><span class="nm">$'+money2(act.amount)+'</span></div>'+
+      '<div class="lsep"></div>'+
+      '<div class="lrow total"><span class="ll">Total saved</span><span class="sg"></span><span class="nm">$'+money2(after)+'</span></div>';
+    L.querySelector('.lrow.add .ll').textContent=act.short;
+    show(saved);
+    later(function(){ countUp(document.getElementById('savedAmt'),act.amount,'+$'); },500);
+    Array.prototype.forEach.call(L.querySelectorAll('.lrow'),function(r,i){ later(function(){ r.classList.add('in'); },1200+i*450); });
+    markCancelled(key,act.done);
+    applyEffect(key,act.effect);
+  }
+  // Simulated "do it for me" run: each step spins, then checks off.
+  function runProcess(act){
+    clear();
+    document.getElementById('pTitle').textContent=act.title;
+    var list=document.getElementById('pList'), fill=document.getElementById('pFill'), pct=document.getElementById('pPct'), done=document.getElementById('pDone');
+    list.innerHTML=''; fill.style.width='0'; pct.textContent='0%'; done.classList.remove('show');
+    var lis=act.steps.map(function(s){ var li=document.createElement('li'); li.innerHTML='<span class="dot"></span><span></span>'; li.lastChild.textContent=s; list.appendChild(li); return li; });
+    show(process);
+    var stepMs=1150, n=lis.length;
+    lis.forEach(function(li,i){
+      later(function(){ li.classList.add('active'); },400+i*stepMs);
+      later(function(){
+        li.classList.remove('active'); li.classList.add('done');
+        var p=Math.round((i+1)/n*100); fill.style.width=p+'%'; pct.textContent=p+'%';
+      },400+(i+1)*stepMs-150);
+    });
+    later(function(){ done.classList.add('show'); buzz(); },400+n*stepMs+100);
+    later(function(){ finish(act); },400+n*stepMs+1100);
+  }
+  var process=document.getElementById('process'); all.push(process);
+  document.getElementById('cancelAuto').addEventListener('click',function(){ runProcess(items[current].cancel); });
+  document.getElementById('cancelBtn').addEventListener('click',function(){ finish(items[current].cancel); });
+  function markCancelled(key,doneText){
+    if(key==='ins'){
+      var ic=document.querySelector('.card[data-open="ins"]'); if(ic){ ic.classList.remove('urgentred'); var ln=ic.querySelector('.cinfo > span'); ln.className='g'; ln.textContent=doneText; ic.querySelector('.badge').className='badge g'; }
+      renderHero();
+      return;
+    }
+    if(key==='photo'){
+      var c=document.getElementById('photoCard'); c.classList.remove('urgent'); c.classList.add('cancelled');
+      var d=c.querySelector('.donetext'); d.textContent=doneText; d.hidden=false;
+    } else {
+      var g=document.getElementById('gymCard'); g.querySelector('.gymtext').hidden=true; g.querySelector('.btns').hidden=true;
+      var dg=g.querySelector('.donetext'); dg.textContent='Gym membership: '+doneText.charAt(0).toLowerCase()+doneText.slice(1); dg.hidden=false;
+    }
+    renderHero();
+  }
+  function resetHome(){
+    cancelled={};
+    var c=document.getElementById('photoCard'); c.classList.add('urgent'); c.classList.remove('cancelled'); c.querySelector('.donetext').hidden=true;
+    var g=document.getElementById('gymCard'); g.querySelector('.gymtext').hidden=false; g.querySelector('.btns').hidden=false; g.querySelector('.donetext').hidden=true;
+    Array.prototype.forEach.call(document.querySelectorAll('.newcard'),function(n){ n.remove(); });
+  }
+
+  // ---------- Add screen ----------
+  var addType='subscription', addBill='mo', addRemind='3';
+  function seg(id,cb){
+    var box=document.getElementById(id);
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      Array.prototype.forEach.call(box.children,function(x){ x.classList.toggle('on',x===b); });
+      cb(b.getAttribute('data-v'));
+    });
+  }
+  var dateLabels={subscription:'Next renewal date',warranty:'Warranty end date',reminder:'Due date'};
+  var namePh={subscription:'Music streaming',warranty:'TV warranty',reminder:'Prescription refill'};
+  seg('segType',function(v){
+    addType=v;
+    document.getElementById('dateLbl').textContent=dateLabels[v];
+    document.getElementById('fName').placeholder=namePh[v];
+    document.getElementById('billField').style.display=v==='subscription'?'':'none';
+    document.getElementById('priceField').style.display=v==='reminder'?'none':'';
+  });
+  seg('segBill',function(v){ addBill=v; });
+  seg('segRemind',function(v){ addRemind=v; });
+  function isoIn(days){ var d=new Date(); d.setDate(d.getDate()+days); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  function openAdd(){
+    document.getElementById('fName').value='';
+    document.getElementById('fPrice').value='';
+    document.getElementById('fDate').value=isoIn(14);
+    show(add);
+  }
+  document.getElementById('addOpen').addEventListener('click',openAdd);
+  document.getElementById('saveBtn').addEventListener('click',function(){
+    var name=document.getElementById('fName').value.trim()||document.getElementById('fName').placeholder;
+    var price=parseFloat((document.getElementById('fPrice').value||'').replace(/[^0-9.]/g,''));
+    if(isNaN(price)&&addType==='subscription') price=11.99;
+    var dv=document.getElementById('fDate').value||isoIn(14);
+    var p=dv.split('-'), due=new Date(+p[0],+p[1]-1,+p[2]), t=new Date(); t.setHours(0,0,0,0);
+    var days=Math.max(0,Math.round((due-t)/86400000));
+    var verb=addType==='subscription'?'Renews':addType==='warranty'?'Expires':'Due';
+    var when=days===0?' today':days===1?' tomorrow':' in '+days+' days';
+    var card=document.createElement('div'); card.className='card newcard';
+    var badge=document.createElement('div'); badge.className='badge '+(addType==='warranty'?'g':'o');
+    badge.textContent=name.split(/\s+/).slice(0,2).map(function(w){return w[0];}).join('').toUpperCase();
+    var info=document.createElement('div'); info.className='cinfo';
+    var b=document.createElement('b'); b.textContent=name;
+    var s=document.createElement('span'); s.className=addType==='warranty'?'g':'o'; s.textContent=verb+when+', reminder '+addRemind+(addRemind==='1'?' day':' days')+' before';
+    info.appendChild(b); info.appendChild(s);
+    card.appendChild(badge); card.appendChild(info);
+    if(!isNaN(price)){ var pr=document.createElement('span'); pr.className='price'; pr.textContent='$'+price.toFixed(2)+(addType==='subscription'?(addBill==='mo'?'/mo':'/yr'):''); card.appendChild(pr); }
+    var head=document.querySelector('.actions'); head.parentNode.insertBefore(card,head.nextSibling);
+    if(addType==='subscription'&&!isNaN(price)) subs.push({id:'add'+Date.now(),name:name,badge:badge.textContent,cat:'Other',price:price,period:addBill,due:verb+when,src:'Added by you'});
+    show(home); buzz();
+  });
+
+  // ---------- Subscription data and overview ----------
+  var baseSubs=[
+    {id:'stream',name:'Streaming plan',badge:'TV',cat:'Entertainment',price:20.99,period:'mo',due:'Renews in 3 days',src:'Tracked'},
+    {id:'photo',name:'Photo editor',badge:'FT',cat:'Software',price:179.88,period:'yr',due:'Trial ends in 5 days',src:'Tracked'},
+    {id:'gym',name:'Gym membership',badge:'GM',cat:'Fitness',price:49.99,period:'mo',due:'Not used in 2 months',src:'Tracked'}
+  ];
+  var emailFinds=[
+    {id:'music',name:'Music streaming',badge:'MS',cat:'Entertainment',price:11.99,period:'mo',due:'Renews in 8 days',src:'Found in email'},
+    {id:'phone',name:'Phone plan',badge:'PP',cat:'Phone',price:55.00,period:'mo',due:'Renews in 26 days',src:'Found in email'},
+    {id:'cloud',name:'Cloud storage',badge:'CS',cat:'Software',price:3.99,period:'mo',due:'Renews in 21 days',src:'Found in email'}
+  ];
+  var emailReminders=[
+    {name:'Medical insurance',badge:'MI',line:'Policy cancelled: renew within 10 days',urgent:true,open:'ins'},
+    {name:'Prescription refill',badge:'RX',line:'Due in 9 days, found in email'}
+  ];
+  var catColor={Entertainment:'#F2A33A',Software:'#7FB2FF',Fitness:'#FF8A7A',Phone:'#6FD3AE',Food:'#C9A7FF',Other:'#9AA8BC'};
+  var subs=[], scanned=false;
+  function resetSubs(){ subs=baseSubs.map(function(x){ return Object.assign({},x); }); scanned=false; var sb=document.getElementById('scanOpen'); sb.disabled=false; sb.lastChild.textContent='Scan email'; Array.prototype.forEach.call(document.querySelectorAll('.scancard'),function(n){ n.remove(); }); rcptSaved=false; var rb=document.getElementById('rcptOpen'); rb.disabled=false; rb.lastChild.textContent='Scan receipt'; }
+  function monthly(x){ return x.period==='yr'?x.price/12:x.price; }
+  function money(n){ return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  function applyEffect(key,eff){
+    var x=subs.filter(function(s){ return s.id===key; })[0]; if(!x||!eff) return;
+    x.oldMonthly=monthly(x);
+    if(eff.state==='cancelled'){ x.off='Cancelled'; }
+    else { x.off=eff.note; x.price=eff.price; x.period=eff.period; x.switched=true; }
+  }
+  function row(x,isOff){
+    var r=document.createElement('div'); r.className='srow'+(isOff&&!x.switched?' off':'');
+    r.innerHTML='<div class="badge o"></div><div class="si"><b></b><span></span></div><div class="sp"><b></b><span></span></div>';
+    var bd=r.querySelector('.badge'); bd.textContent=x.badge; bd.style.background=catColor[x.cat]+'33'; bd.style.color=catColor[x.cat];
+    r.querySelector('.si b').textContent=x.name;
+    r.querySelector('.si span').textContent=isOff?x.off:(x.due+' · '+x.src);
+    if(x.switched&&isOff){ r.querySelector('.si span').style.color='#6FD3AE'; }
+    r.querySelector('.sp b').textContent=x.period==='yr'?money(x.price)+'/yr':money(x.price)+'/mo';
+    r.querySelector('.sp span').textContent=x.period==='yr'?money(x.price/12)+'/mo':money(x.price*12)+'/yr';
+    return r;
+  }
+  function drawTotals(active,pre){
+    var m=active.reduce(function(a,x){ return a+monthly(x); },0);
+    document.getElementById(pre+'Count').textContent=active.length+' active subscriptions';
+    document.getElementById(pre+'Month').textContent=money(m)+' / month';
+    document.getElementById(pre+'Year').textContent=money(m*12)+' a year';
+    var cats={}; active.forEach(function(x){ cats[x.cat]=(cats[x.cat]||0)+monthly(x); });
+    var keys=Object.keys(cats).sort(function(a,b){ return cats[b]-cats[a]; });
+    var bar=document.getElementById(pre+'Bar'), leg=document.getElementById(pre+'Legend'); bar.innerHTML=''; leg.innerHTML='';
+    keys.forEach(function(k){
+      var d=document.createElement('div'); d.style.width=(cats[k]/m*100)+'%'; d.style.background=catColor[k]; bar.appendChild(d);
+      var l=document.createElement('div'); l.innerHTML='<i></i><span></span><b></b>'; l.querySelector('i').style.background=catColor[k];
+      l.querySelector('span').textContent=k; l.querySelector('b').textContent=money(cats[k]); leg.appendChild(l);
+    });
+  }
+  function activeSubs(){ return subs.filter(function(x){ return !x.off||x.switched; }); }
+  function renderHomeSum(){ drawTotals(activeSubs(),'h'); }
+  function renderSubs(){
+    var active=activeSubs();
+    var off=subs.filter(function(x){ return x.off; });
+    drawTotals(active,'o');
+    var A=document.getElementById('oActive'); A.innerHTML='';
+    active.slice().sort(function(a,b){ return monthly(b)-monthly(a); }).forEach(function(x){ A.appendChild(row(x,false)); });
+    var O=document.getElementById('oOff'); O.innerHTML='';
+    off.forEach(function(x){ O.appendChild(row(x,true)); });
+    document.getElementById('oOffPanel').hidden=off.length===0;
+    var savedYear=off.reduce(function(a,x){ return a+(x.oldMonthly-(x.switched?monthly(x):0))*12; },0);
+    document.getElementById('oSaved').textContent='Saving '+money(savedYear)+' a year';
+  }
+  var subsScreen=document.getElementById('subs'); all.push(subsScreen);
+  function openSubs(){ renderSubs(); show(subsScreen); }
+  document.getElementById('subsOpen').addEventListener('click',openSubs);
+  document.getElementById('heroCta').addEventListener('click',function(){ if(!this.hasAttribute('data-open')) openSubs(); });
+  document.getElementById('homeSum').addEventListener('click',function(e){ e.stopPropagation(); openSubs(); });
+
+  // ---------- Email scan ----------
+  var scanScreen=document.getElementById('scan'); all.push(scanScreen);
+  function scanCard(name,badgeText,line,priceText,green){
+    var card=document.createElement('div'); card.className='card scancard';
+    card.innerHTML='<div class="badge '+(green?'g':'o')+'"></div><div class="cinfo"><b></b><span class="'+(green?'g':'o')+'"></span></div>';
+    card.querySelector('.badge').textContent=badgeText;
+    card.querySelector('b').textContent=name;
+    var t=document.createElement('span'); t.className='foundtag'; t.textContent='NEW'; card.querySelector('b').appendChild(t);
+    card.querySelector('.cinfo > span').textContent=line;
+    if(priceText){ var p=document.createElement('span'); p.className='price'; p.textContent=priceText; card.appendChild(p); }
+    return card;
+  }
+  function runScan(){
+    clear(); show(scanScreen);
+    var fill=document.getElementById('sFill'), count=document.getElementById('sCount'), phase=document.getElementById('sPhase'), list=document.getElementById('sFound'), sum=document.getElementById('sSummary');
+    document.getElementById('scanTitle').textContent='Checking your email';
+    fill.style.width='0'; count.textContent='0'; list.innerHTML=''; sum.innerHTML='';
+    phase.textContent='Connecting to your inbox';
+    var total=1248, finds=emailFinds.concat(emailReminders), steps=finds.length, dur=7000;
+    var t0=performance.now();
+    (function tick(){
+      if(!scanScreen.classList.contains('on')) return;
+      var p=Math.min(1,(performance.now()-t0)/dur);
+      count.textContent=Math.round(total*p).toLocaleString('en-CA'); fill.style.width=(p*100)+'%';
+      if(p<1) requestAnimationFrame(tick);
+    })();
+    later(function(){ phase.textContent='Looking for receipts and billing emails'; },900);
+    finds.forEach(function(f,i){
+      later(function(){
+        var li=document.createElement('li');
+        var isSub=!!f.price;
+        li.innerHTML='<div class="badge '+(isSub?'o':(f.urgent?'r':'g'))+'"></div><div class="fi"><b></b><span></span></div><span class="fp"></span>';
+        if(f.urgent){ li.classList.add('urgentli'); }
+        li.querySelector('.badge').textContent=f.badge; li.querySelector('b').textContent=f.name;
+        li.querySelector('.fi span').textContent=isSub?(f.due+' · '+f.cat):f.line;
+        li.querySelector('.fp').textContent=isSub?money(f.price)+'/mo':(f.urgent?'Urgent':'Reminder');
+        list.appendChild(li); buzz();
+        bringIntoView(li);
+      },1400+i*(5200/steps));
+    });
+    later(function(){
+      phase.textContent='Done'; document.getElementById('scanTitle').textContent='Your email is checked';
+      var allSubs=baseSubs.length+emailFinds.length;
+      var m=baseSubs.concat(emailFinds).reduce(function(a,x){ return a+monthly(x); },0);
+      sum.innerHTML='<div class="summary"><p>You were tracking <b>'+baseSubs.length+'</b> subscriptions. DueSoon found <b>'+emailFinds.length+' more</b> and '+emailReminders.length+' reminders.</p><div class="big"></div><p>That is <b></b> a year.</p></div>'+
+        '<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><button class="bigbtn" id="scanAdd">Add all to DueSoon</button></div>';
+      sum.querySelector('.big').textContent=allSubs+' subscriptions, '+money(m)+'/mo';
+      sum.querySelectorAll('p b')[2].textContent=money(m*12);
+      document.getElementById('scanAdd').addEventListener('click',addScanResults);
+      later(function(){ bringIntoView(document.getElementById('scanAdd')); },50); buzz();
+    },7300);
+  }
+  function addScanResults(){
+    if(!scanned){
+      scanned=true;
+      emailFinds.forEach(function(f){ subs.push(Object.assign({},f)); });
+      var head=document.querySelector('.actions'), anchor=head.nextSibling;
+      emailReminders.slice().reverse().forEach(function(r){
+        var c=scanCard(r.name,r.badge,r.line,null,!r.urgent);
+        if(r.urgent){ c.classList.add('urgentred'); c.setAttribute('data-open',r.open); c.setAttribute('role','button'); c.setAttribute('aria-label',r.name+', '+r.line+'. Open details'); c.querySelector('.badge').className='badge r'; c.querySelector('.cinfo > span').className='rtext'; }
+        head.parentNode.insertBefore(c,anchor); anchor=head.nextSibling;
+      });
+      emailFinds.slice().reverse().forEach(function(f){ head.parentNode.insertBefore(scanCard(f.name,f.badge,f.due,money(f.price)+'/mo',false),head.nextSibling); });
+      var sb=document.getElementById('scanOpen'); sb.disabled=true; sb.lastChild.textContent='Email checked';
+    }
+    show(home);
+    later(function(){ var c=document.querySelector('.actions'); smoothTo(home,Math.max(0,home.scrollTop+c.getBoundingClientRect().top-140)); },350);
+  }
+  document.getElementById('scanOpen').addEventListener('click',runScan);
+
+  // ---------- Receipt and warranty capture ----------
+  var camScreen=document.getElementById('cam'); all.push(camScreen);
+  var rcptSaved=false;
+  function fmtDate(d){ return d.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}); }
+  function openCamera(){
+    clear();
+    var purch=new Date(); purch.setDate(purch.getDate()-298);
+    var ret=new Date(purch); ret.setDate(ret.getDate()+30);
+    var warr=new Date(purch); warr.setFullYear(warr.getFullYear()+1);
+    document.getElementById('rDate').textContent=fmtDate(purch);
+    document.getElementById('kPurch').textContent=fmtDate(purch);
+    document.getElementById('kReturn').textContent='Closed on '+fmtDate(ret);
+    document.getElementById('kWarr').textContent='Ends '+fmtDate(warr)+', in 67 days';
+    Array.prototype.forEach.call(document.querySelectorAll('.receipt .hl'),function(h){ h.classList.remove('on'); });
+    document.getElementById('vf').classList.remove('reading');
+    document.getElementById('sheet').classList.remove('show');
+    document.getElementById('shutter').style.visibility='visible';
+    document.getElementById('camHint').textContent='Line up the receipt inside the frame'; document.getElementById('camHint').classList.remove('busy');
+    camScreen.scrollTop=0; camScreen.querySelector('.wrap').scrollTop=0;
+    show(camScreen);
+  }
+  document.getElementById('rcptOpen').addEventListener('click',openCamera);
+  document.getElementById('shutter').addEventListener('click',function(){
+    var f=document.getElementById('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); buzz();
+    this.style.visibility='hidden';
+    var hint=document.getElementById('camHint'); hint.textContent='Reading receipt...'; hint.classList.add('busy');
+    later(function(){ document.getElementById('vf').classList.add('reading'); },350);
+    ['store','date','item','total','warranty'].forEach(function(k,i){
+      later(function(){ document.querySelector('.receipt [data-f="'+k+'"]').classList.add('on'); },700+i*480);
+    });
+    later(function(){ hint.classList.remove('busy'); document.getElementById('vf').classList.remove('reading'); hint.textContent='Found a 1 year warranty'; },3200);
+    later(function(){ document.getElementById('sheet').classList.add('show'); buzz(); },3500);
+  });
+  document.getElementById('rcptSave').addEventListener('click',function(){
+    if(!rcptSaved){
+      rcptSaved=true;
+      var card=scanCard('Laptop warranty','W','Expires in 67 days',null,true);
+      var ok=document.createElement('span'); ok.className='ok'; ok.textContent='Receipt saved'; card.appendChild(ok);
+      var head=document.querySelector('.actions'); head.parentNode.insertBefore(card,head.nextSibling);
+      var rb=document.getElementById('rcptOpen'); rb.disabled=true; rb.lastChild.textContent='Receipt saved';
+    }
+    show(home); buzz();
+    later(function(){ var c=document.querySelector('.actions'); smoothTo(home,Math.max(0,home.scrollTop+c.getBoundingClientRect().top-140)); },350);
+  });
+
+  // Scrolls only the screen that holds el, so fixed screens never shift.
+  // Eased scroll used during the demo so movement is easy to follow.
+  function glide(el,to,dur){
+    return new Promise(function(res){
+      var from=el.scrollTop, max=el.scrollHeight-el.clientHeight; to=Math.max(0,Math.min(max,to));
+      var dist=to-from; if(Math.abs(dist)<2){ res(); return; }
+      dur=dur||Math.min(2600,Math.max(1200,Math.abs(dist)*2.6));
+      var t0=performance.now(), id=el._g=(el._g||0)+1;
+      function step(t){ if(el._g!==id){ res(); return; } var p=Math.min(1,(t-t0)/dur); var e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; el.scrollTop=from+dist*e; if(p<1) requestAnimationFrame(step); else res(); }
+      requestAnimationFrame(step);
+    });
+  }
+  function smoothTo(el,top){ if(demoOn) return glide(el,top); el.scrollTo({top:top,behavior:'smooth'}); return Promise.resolve(); }
+  function bringIntoView(el,smooth){
+    var sc=el.closest('.page, #home'); if(!sc) return false;
+    var r=el.getBoundingClientRect(), vr=sc.getBoundingClientRect();
+    if(r.top>=vr.top+60&&r.bottom<=vr.bottom-90) return false;
+    var top=sc.scrollTop+(r.top-vr.top)-vr.height/2+r.height/2;
+    if(smooth===false) sc.scrollTop=top; else return smoothTo(sc,top);
+    return true;
+  }
+
+  // ---------- Demo mode: plays through every feature on its own ----------
+  var demoRun=0, demoOn=false, finger=document.getElementById('finger'), demoBadge=document.getElementById('demoBadge'), demoBtn=document.getElementById('demoBtn');
+  function wait(ms,run){ return new Promise(function(res,rej){ setTimeout(function(){ run===demoRun?res():rej('stopped'); },ms); }); }
+  async function tap(sel,run){
+    var el=typeof sel==='string'?document.querySelector(sel):sel; if(!el) return;
+    var moving=bringIntoView(el);
+    if(moving&&moving.then){ await moving; await wait(500,run); } else await wait(300,run);
+    var r=el.getBoundingClientRect();
+    finger.style.left=(r.left+r.width/2)+'px'; finger.style.top=(r.top+r.height/2)+'px';
+    finger.classList.remove('tap'); void finger.offsetWidth; finger.classList.add('tap');
+    await wait(330,run);
+    el.click();
+  }
+  async function scrollPage(el,to,run){ await glide(el,to); await wait(400,run); }
+  async function demo(){
+    var run=++demoRun; demoOn=true; demoBadge.classList.add('on'); demoBtn.style.display='none';
+    try{
+      {
+        startLock(); await wait(4300,run);
+        await tap('#n2',run); await wait(3300,run);
+        await tap('#scanOpen',run); await wait(8200,run);
+        await tap('#scanAdd',run); await wait(1500,run);
+        await scrollPage(home,520,run); await wait(800,run);
+        await tap('#rcptOpen',run); await wait(1600,run);
+        await tap('#shutter',run); await wait(5200,run);
+        await tap('#rcptSave',run); await wait(1800,run);
+        await scrollPage(home,0,run);
+        await tap('#homeSum',run); await wait(2500,run);
+        await scrollPage(subsScreen,600,run); await wait(1200,run);
+        await tap('#subs [data-back]',run); await wait(900,run);
+        await tap('#photoCard',run); await wait(2000,run);
+        await scrollPage(detail,260,run); await wait(900,run);
+        await tap('#cancelAuto',run); await wait(8000,run);
+        await wait(4200,run);
+        await tap('#saved [data-back]',run); await wait(1200,run);
+        await tap('#gymCard .b1',run); await wait(1600,run);
+        await tap('#dAlts .alt:nth-child(2)',run); await wait(8000,run);
+        await wait(4200,run);
+        await tap('#saved [data-back]',run); await wait(1000,run);
+        await tap('#homeSum',run); await wait(2200,run);
+        await scrollPage(subsScreen,900,run); await wait(1500,run);
+      }
+      demoRun++; demoOn=false; demoBadge.classList.remove('on');
+    }catch(e){}
+  }
+  function stopDemo(){ demoRun++; demoOn=false; demoBadge.classList.remove('on'); demoBtn.style.display=lock.classList.contains('on')?'':'none'; }
+  demoBtn.addEventListener('click',function(e){ e.stopPropagation(); goFull(); demo(); });
+  // A real tap anywhere stops the demo (scripted taps are not counted).
+  var swallow=false;
+  document.addEventListener('pointerdown',function(e){ if(demoOn&&e.isTrusted){ stopDemo(); swallow=true; } },true);
+  document.addEventListener('click',function(e){ if(swallow){ swallow=false; e.stopPropagation(); e.preventDefault(); } },true);
+
+  // ---------- Navigation ----------
+  document.addEventListener('click',function(e){
+    var o=e.target.closest('[data-open]');
+    if(o){ if(o.classList.contains('card')&&cancelled[o.getAttribute('data-open')]) return; e.stopPropagation(); openDetail(o.getAttribute('data-open')); return; }
+    if(e.target.closest('[data-back]')){ show(home); }
+  },true);
+  function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
+  function clear(){ timers.forEach(clearTimeout); timers=[]; }
+
+  function startLock(){
+    clear();
+    n1.classList.remove('in'); n2.classList.remove('in');
+    home.scrollTop=0; resetHome(); resetSubs();
+    show(lock);
+    later(function(){ n1.classList.add('in'); buzz(); },1200);
+    later(function(){ n2.classList.add('in'); buzz(); },2800);
+  }
+  function openApp(){
+    goFull();
+    clear();
+    show(splash);
+    later(function(){ show(home); },2600);
+  }
+  // Loop: tap an empty part of the home screen (not a button or card) to start over
+  home.addEventListener('click',function(e){
+    if(!home.classList.contains('on')) return;
+    if(e.target.closest('button,[data-open],.card,input,nav')) return;
+    startLock();
+  });
+  function buzz(){ try{ if(navigator.vibrate) navigator.vibrate(40); }catch(e){} }
+  function goFull(){
+    var d=document.documentElement;
+    try{
+      if(!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(function(){});
+      else if(d.webkitRequestFullscreen) d.webkitRequestFullscreen();
+    }catch(e){}
+  }
+
+  document.getElementById('restart').addEventListener('click',startLock);
+  n1.addEventListener('click',openApp);
+  n2.addEventListener('click',openApp);
+  lock.addEventListener('click',function(e){ if(!e.target.closest('.notif')) goFull(); });
+
+  startLock();
+})();
+</script>
+</body>
+</html>
