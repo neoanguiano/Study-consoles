@@ -7503,6 +7503,7 @@ function renderHistory(){
       bar.style.display = 'flex';
       fill.style.flex = '0 0 ' + (st.ok/st.n*100) + '%'; fill.style.width = (st.ok/st.n*100) + '%';
       miss.style.cssText = 'display:block;height:100%;flex:0 0 ' + ((st.n-st.ok)/st.n*100) + '%;width:' + ((st.n-st.ok)/st.n*100) + '%;background:var(--mismatch);border-radius:0 999px 999px 0;';
+      fill.style.background = 'var(--match)';
       if(st.ok) { fill.style.borderRadius = '999px 0 0 999px'; } else { miss.style.borderRadius = '999px'; }
       bar.appendChild(miss);
     }
