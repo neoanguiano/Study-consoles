@@ -294,7 +294,7 @@
         <button class="lchip" id="lm20" type="button" aria-pressed="false">Q10 Future Trends<span class="lcnt" id="lc20"></span></button>
       </div>
     </section>
-    <div class="lheardbar"><span id="lHeardTxt">Heard 0 of 0 blocks</span><label><input type="checkbox" id="lSkip"> Skip heard blocks when autoplaying</label><label><input type="checkbox" id="lTheory"> Theory only, no cases</label></div>
+    <div class="lheardbar"><span id="lHeardTxt">Heard 0 of 0 blocks</span><label><input type="checkbox" id="lSkip"> Skip heard blocks when autoplaying</label><label><input type="checkbox" id="lTheory"> Theory only, no cases</label><button class="lhb" id="lRsAll" type="button">Reset heard</button></div>
     <div id="lList" class="view"></div>
   </div>
 
@@ -329,6 +329,15 @@
       <summary>Open leads: alerts you got wrong last time you saw them</summary>
       <ul class="lead-list" id="leadList"></ul>
     </details>
+  </section>
+
+  <section class="panel" id="resetPanel" aria-labelledby="resetTitle">
+    <div class="label" id="resetTitle">Reset</div>
+    <div class="mode-grid">
+      <button class="btn" id="rsTest" type="button">Reset test history</button>
+      <button class="btn" id="rsListen" type="button">Reset listen progress</button>
+    </div>
+    <div class="save-line" id="rsLine">Test history = answers, open leads and sessions. Listen progress = heard marks and block checks. Tap once, then tap again to confirm.</div>
   </section>
 
   <section class="panel" aria-labelledby="modeTitle">
@@ -7489,10 +7498,18 @@ function renderHistory(){
     fill.style.width = st.n ? pct + '%' : '0%';
     fill.style.background = !st.n ? 'var(--line)' : pct >= 80 ? 'var(--match)' : pct >= 60 ? 'var(--tape)' : 'var(--mismatch)';
     bar.appendChild(fill);
+    if(st.n && st.n > st.ok){
+      const miss = el('span');
+      bar.style.display = 'flex';
+      fill.style.flex = '0 0 ' + (st.ok/st.n*100) + '%'; fill.style.width = (st.ok/st.n*100) + '%';
+      miss.style.cssText = 'display:block;height:100%;flex:0 0 ' + ((st.n-st.ok)/st.n*100) + '%;width:' + ((st.n-st.ok)/st.n*100) + '%;background:var(--mismatch);border-radius:0 999px 999px 0;';
+      if(st.ok) { fill.style.borderRadius = '999px 0 0 999px'; } else { miss.style.borderRadius = '999px'; }
+      bar.appendChild(miss);
+    }
     const stat = el('div','week-stat');
     if(st.n){
       const b = el('b','',pct + '%'); stat.appendChild(b);
-      stat.appendChild(document.createTextNode(' of ' + st.n + (leadsInWeek ? ' · ' + leadsInWeek + ' open' : '')));
+      stat.appendChild(document.createTextNode(' of ' + st.n + (st.n > st.ok ? ' · ' + (st.n - st.ok) + ' missed' : '') + (leadsInWeek ? ' · ' + leadsInWeek + ' open' : '')));
     } else {
       stat.textContent = 'no answers yet';
     }
@@ -8048,6 +8065,31 @@ RND=(function(){
     ['seekbackward',()=>{ra.currentTime=Math.max(0,ra.currentTime-10)}],['seekforward',()=>{ra.currentTime=Math.min(ra.duration||0,ra.currentTime+10)}]])}
   return {enter(){ms();goBtn();showR()},leave(){if(running){running=false;ra.pause();stopTimer();goBtn()}}};
 })();
+/* ---------- reset ---------- */
+function rsMsg(s,cls){const l=g('rsLine');if(l){l.textContent=s;l.className='save-line'+(cls?' '+cls:'')}}
+function armBtn(btn,label,action){if(!btn)return;let t=null;btn.addEventListener('click',()=>{if(btn.dataset.armed){clearTimeout(t);delete btn.dataset.armed;btn.textContent=label;action();return}btn.dataset.armed='1';btn.textContent='Tap again to confirm';t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=label},4000)})}
+function resetListen(){Object.keys(HEARD).forEach(k=>delete HEARD[k]);Object.keys(LA).forEach(k=>delete LA[k]);st.set('tic-checks',LA);saveHeard();drawList();rsMsg('# listen progress cleared: heard marks and block checks','ok')}
+async function resetTest(){
+  rsMsg('# clearing test history...','');
+  try{await writeChain}catch(e){}
+  const ids=[...docs.keys()];let fail=0;
+  for(const id of ids){
+    if(!db)break;
+    const tomb={v:0,attempt:id,cleared:true,updatedAt:new Date().toISOString()};
+    try{
+      const ref=db.collection('attempts').doc(id);
+      if(typeof ref.delete==='function')await ref.delete();else await ref.set(tomb);
+    }catch(e){
+      try{await db.collection('attempts').doc(id).set(tomb)}catch(e2){fail++}
+    }
+  }
+  docs.clear();current=null;
+  rsMsg(fail?'# '+fail+' saved sessions could not be removed, reloading anyway':'# test history cleared, reloading...','ok');
+  setTimeout(()=>{try{st.set('tic-tab','test')}catch(e){}location.reload()},900);
+}
+armBtn(g('rsTest'),'Reset test history',resetTest);
+armBtn(g('rsListen'),'Reset listen progress',resetListen);
+armBtn(g('lRsAll'),'Reset heard',resetListen);
 drawList();tab(st.get('tic-tab','listen'));
 })();
 </script>
