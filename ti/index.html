@@ -262,7 +262,7 @@
       <span>SCOPE <b>M1 to M10</b></span>
       <span>ALERTS <b id="bankCount">0</b></span>
       <span>INDEX <b id="custody">connecting...</b></span>
-      <span>BUILD <b id="buildStamp">15-12-2026 7:15 pm</b></span>
+      <span>BUILD <b id="buildStamp">15-12-2026 7:20 pm</b></span>
     </div>
     <p class="subhead"><b>Listen</b> plays each block: the answer, two short stories, then the takeaway. <b>Test</b>: every alert is a theory question. Alerts tagged SAMPLE are rebuilt from your professor's Knowledge Tests; NEW ones come from the slides. Answers are logged as you go, so you can close this and resume later. Got one right by guessing? Tap "I guessed this" after answering and it is logged as a gap, not a hit.</p>
   </header>
@@ -284,16 +284,19 @@
         <button class="lchip" id="lm5" type="button" aria-pressed="false">M5 Platforms<span class="lcnt" id="lc5"></span></button>
         <button class="lchip" id="lm6" type="button" aria-pressed="false">M6 Analysis<span class="lcnt" id="lc6"></span></button>
         <button class="lchip" id="lm7" type="button" aria-pressed="false">M7 Threat Hunting<span class="lcnt" id="lc7"></span></button>
+        <button class="lchip" id="lm18" type="button" aria-pressed="false">M8 Sharing and Collaboration<span class="lcnt" id="lc18"></span></button>
+        <button class="lchip" id="lm19" type="button" aria-pressed="false">M9 Incident Response<span class="lcnt" id="lc19"></span></button>
+        <button class="lchip" id="lm20" type="button" aria-pressed="false">M10 Future Trends<span class="lcnt" id="lc20"></span></button>
         <div class="lgrp">Case versions, M5 to M7</div>
         <button class="lchip" id="lm15" type="button" aria-pressed="false">M5 cases · Platforms<span class="lcnt" id="lc15"></span></button>
         <button class="lchip" id="lm16" type="button" aria-pressed="false">M6 cases · Analysis<span class="lcnt" id="lc16"></span></button>
         
         <button class="lchip" id="lm17" type="button" aria-pressed="false">M7 cases · Threat Hunting<span class="lcnt" id="lc17"></span></button>
-        <div class="lgrp">M8 to M10</div>
-        <button class="lchip" id="lm18" type="button" aria-pressed="false">M8 Sharing and Collaboration<span class="lcnt" id="lc18"></span></button>
         
-        <button class="lchip" id="lm19" type="button" aria-pressed="false">M9 Incident Response<span class="lcnt" id="lc19"></span></button>
-        <button class="lchip" id="lm20" type="button" aria-pressed="false">M10 Future Trends<span class="lcnt" id="lc20"></span></button>
+        
+        
+        
+        
       </div>
     </section>
     <div class="lheardbar"><span id="lHeardTxt">Heard 0 of 0 blocks</span><label><input type="checkbox" id="lSkip"> Skip heard blocks when autoplaying</label><label><input type="checkbox" id="lTheory"> Theory only, no cases</label><button class="lhb" id="lRsAll" type="button">Reset heard</button></div>
@@ -355,18 +358,21 @@
       <button class="btn" id="mW5">M5<span class="n" id="nW5"></span></button>
       <button class="btn" id="mW6">M6<span class="n" id="nW6"></span></button>
       <button class="btn" id="mW7">M7<span class="n" id="nW7"></span></button>
+      <button class="btn" id="mW18">M8 Sharing and Collaboration<span class="n" id="nW18"></span></button>
+      <button class="btn" id="mW19">M9 Incident Response<span class="n" id="nW19"></span></button>
+      <button class="btn" id="mW20">M10 Future Trends<span class="n" id="nW20"></span></button>
         <div class="grp-label">Case versions, M5 to M7</div>
         <button class="btn" id="mW15">M5 cases · Platforms<span class="n" id="nW15"></span></button>
         <button class="btn" id="mW16">M6 cases · Analysis<span class="n" id="nW16"></span></button>
         <button class="btn" id="mW17">M7 cases · Threat Hunting<span class="n" id="nW17"></span></button>
-        <div class="grp-label">M7 to M10</div>
+        <div class="grp-label">M7 cases + M8 together</div>
         <button class="btn primary" id="mC78">M7 cases + M8 all<span class="n" id="nC78"></span></button>
         <button class="btn" id="mC78s">M7 cases + M8 samples<span class="n" id="nC78s"></span></button>
         
-        <button class="btn" id="mW18">M8 Sharing and Collaboration<span class="n" id="nW18"></span></button>
         
-        <button class="btn" id="mW19">M9 Incident Response<span class="n" id="nW19"></span></button>
-        <button class="btn" id="mW20">M10 Future Trends<span class="n" id="nW20"></span></button>
+        
+        
+        
         <div class="grp-label">Samples by unit</div>
         <button class="btn" id="mS1">M1<span class="n" id="nS1"></span></button>
         <button class="btn" id="mS2">M2<span class="n" id="nS2"></span></button>
@@ -375,12 +381,16 @@
         <button class="btn" id="mS5">M5<span class="n" id="nS5"></span></button>
         <button class="btn" id="mS6">M6<span class="n" id="nS6"></span></button>
         <button class="btn" id="mS7">M7<span class="n" id="nS7"></span></button>
-        <button class="btn" id="mS15">M5 cases<span class="n" id="nS15"></span></button>
-        <button class="btn" id="mS16">M6 cases<span class="n" id="nS16"></span></button>
-        <button class="btn" id="mS17">M7 cases<span class="n" id="nS17"></span></button>
         <button class="btn" id="mS18">M8<span class="n" id="nS18"></span></button>
         <button class="btn" id="mS19">M9<span class="n" id="nS19"></span></button>
         <button class="btn" id="mS20">M10<span class="n" id="nS20"></span></button>
+        <div class="grp-label">Samples, case versions</div>
+        <button class="btn" id="mS15">M5 cases<span class="n" id="nS15"></span></button>
+        <button class="btn" id="mS16">M6 cases<span class="n" id="nS16"></span></button>
+        <button class="btn" id="mS17">M7 cases<span class="n" id="nS17"></span></button>
+        
+        
+        
         <div class="grp-label">Review</div>
       <button class="btn" id="mLeads">Open leads<span class="n" id="nLeads"></span></button>
       <button class="btn" id="mRepeat">Missed 2+ times<span class="n" id="nRepeat"></span></button>
