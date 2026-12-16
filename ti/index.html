@@ -255,14 +255,14 @@
 
 <div class="wrap">
   <header class="panel case-head">
-    <div class="prompt-line">analyst@siem:~$ triage --tenant INFO31660 --modules 1-7,q5-q10<span class="cursor"></span></div>
-    <h1>Threat Intel Study Console · M1 to M7 + Quizzes</h1>
+    <div class="prompt-line">analyst@siem:~$ triage --tenant INFO31660 --exam final --modules 1-10<span class="cursor"></span></div>
+    <h1>Threat Intel Final Exam</h1>
     <div class="case-meta">
       <span>TENANT <b>INFO31660</b></span>
-      <span>SCOPE <b>M1 to M7, Q5 to Q10</b></span>
+      <span>SCOPE <b>M1 to M10</b></span>
       <span>ALERTS <b id="bankCount">0</b></span>
       <span>INDEX <b id="custody">connecting...</b></span>
-      <span>BUILD <b id="buildStamp">15-12-2026 6:58 pm</b></span>
+      <span>BUILD <b id="buildStamp">15-12-2026 7:10 pm</b></span>
     </div>
     <p class="subhead"><b>Listen</b> plays each block: the answer, two short stories, then the takeaway. <b>Test</b>: every alert is a theory question. Alerts tagged SAMPLE are rebuilt from your professor's Knowledge Tests; NEW ones come from the slides. Answers are logged as you go, so you can close this and resume later. Got one right by guessing? Tap "I guessed this" after answering and it is logged as a gap, not a hit.</p>
   </header>
@@ -284,15 +284,15 @@
         <button class="lchip" id="lm5" type="button" aria-pressed="false">M5 Platforms<span class="lcnt" id="lc5"></span></button>
         <button class="lchip" id="lm6" type="button" aria-pressed="false">M6 Analysis<span class="lcnt" id="lc6"></span></button>
         <button class="lchip" id="lm7" type="button" aria-pressed="false">M7 Threat Hunting<span class="lcnt" id="lc7"></span></button>
-        <div class="lgrp">Quiz Module 5, 6</div>
-        <button class="lchip" id="lm15" type="button" aria-pressed="false">Q5 Platforms<span class="lcnt" id="lc15"></span></button>
-        <button class="lchip" id="lm16" type="button" aria-pressed="false">Q6 Analysis<span class="lcnt" id="lc16"></span></button>
-        <div class="lgrp">Quiz 7, 8</div>
-        <button class="lchip" id="lm17" type="button" aria-pressed="false">Q7 Threat Hunting<span class="lcnt" id="lc17"></span></button>
-        <button class="lchip" id="lm18" type="button" aria-pressed="false">Q8 Sharing<span class="lcnt" id="lc18"></span></button>
-        <div class="lgrp">Quiz 9, 10</div>
-        <button class="lchip" id="lm19" type="button" aria-pressed="false">Q9 Incident Response<span class="lcnt" id="lc19"></span></button>
-        <button class="lchip" id="lm20" type="button" aria-pressed="false">Q10 Future Trends<span class="lcnt" id="lc20"></span></button>
+        <div class="lgrp">More M5, M6</div>
+        <button class="lchip" id="lm15" type="button" aria-pressed="false">M5b Platforms<span class="lcnt" id="lc15"></span></button>
+        <button class="lchip" id="lm16" type="button" aria-pressed="false">M6b Analysis<span class="lcnt" id="lc16"></span></button>
+        <div class="lgrp">More M7, M8</div>
+        <button class="lchip" id="lm17" type="button" aria-pressed="false">M7b Threat Hunting<span class="lcnt" id="lc17"></span></button>
+        <button class="lchip" id="lm18" type="button" aria-pressed="false">M8 Sharing and Collaboration<span class="lcnt" id="lc18"></span></button>
+        <div class="lgrp">M9, M10</div>
+        <button class="lchip" id="lm19" type="button" aria-pressed="false">M9 Incident Response<span class="lcnt" id="lc19"></span></button>
+        <button class="lchip" id="lm20" type="button" aria-pressed="false">M10 Future Trends<span class="lcnt" id="lc20"></span></button>
       </div>
     </section>
     <div class="lheardbar"><span id="lHeardTxt">Heard 0 of 0 blocks</span><label><input type="checkbox" id="lSkip"> Skip heard blocks when autoplaying</label><label><input type="checkbox" id="lTheory"> Theory only, no cases</label><button class="lhb" id="lRsAll" type="button">Reset heard</button></div>
@@ -302,7 +302,7 @@
   <div class="view" id="randomView" hidden>
     <section class="panel">
       <div class="label">Mix</div>
-      <label class="rmix"><input type="checkbox" id="r78"> Quiz 7, 8 only (M7, Q7 and Q8)</label>
+      <label class="rmix"><input type="checkbox" id="r78"> M7 to M8 only (M7, M7b and M8)</label>
       <div class="rmix"><span>Audio</span><input type="range" id="rRatio" min="0" max="100" step="10" aria-label="Share of questions"><span>Questions</span><b id="rRatioV"></b></div>
       <div class="rstats">This run <b id="rN">0</b> items · <b id="rOk">0</b> right · <b id="rBad">0</b> missed or guessed. Answers count toward Test history.</div>
     </section>
@@ -354,17 +354,17 @@
       <button class="btn" id="mW5">M5<span class="n" id="nW5"></span></button>
       <button class="btn" id="mW6">M6<span class="n" id="nW6"></span></button>
       <button class="btn" id="mW7">M7<span class="n" id="nW7"></span></button>
-        <div class="grp-label">Quiz Module 5, 6</div>
-        <button class="btn" id="mW15">Q5 Platforms<span class="n" id="nW15"></span></button>
-        <button class="btn" id="mW16">Q6 Analysis<span class="n" id="nW16"></span></button>
-        <div class="grp-label">Quiz 7, 8</div>
-        <button class="btn primary" id="mC78">Quiz 7, 8 all<span class="n" id="nC78"></span></button>
-        <button class="btn" id="mC78s">Quiz 7, 8 samples<span class="n" id="nC78s"></span></button>
-        <button class="btn" id="mW17">Q7 Threat Hunting<span class="n" id="nW17"></span></button>
-        <button class="btn" id="mW18">Q8 Sharing<span class="n" id="nW18"></span></button>
-        <div class="grp-label">Quiz 9, 10</div>
-        <button class="btn" id="mW19">Q9 Incident Response<span class="n" id="nW19"></span></button>
-        <button class="btn" id="mW20">Q10 Future Trends<span class="n" id="nW20"></span></button>
+        <div class="grp-label">More M5, M6</div>
+        <button class="btn" id="mW15">M5b Platforms<span class="n" id="nW15"></span></button>
+        <button class="btn" id="mW16">M6b Analysis<span class="n" id="nW16"></span></button>
+        <div class="grp-label">M7 to M8</div>
+        <button class="btn primary" id="mC78">M7 to M8 all<span class="n" id="nC78"></span></button>
+        <button class="btn" id="mC78s">M7 to M8 samples<span class="n" id="nC78s"></span></button>
+        <button class="btn" id="mW17">M7b Threat Hunting<span class="n" id="nW17"></span></button>
+        <button class="btn" id="mW18">M8 Sharing and Collaboration<span class="n" id="nW18"></span></button>
+        <div class="grp-label">M9, M10</div>
+        <button class="btn" id="mW19">M9 Incident Response<span class="n" id="nW19"></span></button>
+        <button class="btn" id="mW20">M10 Future Trends<span class="n" id="nW20"></span></button>
         <div class="grp-label">Samples by unit</div>
         <button class="btn" id="mS1">M1<span class="n" id="nS1"></span></button>
         <button class="btn" id="mS2">M2<span class="n" id="nS2"></span></button>
@@ -373,12 +373,12 @@
         <button class="btn" id="mS5">M5<span class="n" id="nS5"></span></button>
         <button class="btn" id="mS6">M6<span class="n" id="nS6"></span></button>
         <button class="btn" id="mS7">M7<span class="n" id="nS7"></span></button>
-        <button class="btn" id="mS15">Q5<span class="n" id="nS15"></span></button>
-        <button class="btn" id="mS16">Q6<span class="n" id="nS16"></span></button>
-        <button class="btn" id="mS17">Q7<span class="n" id="nS17"></span></button>
-        <button class="btn" id="mS18">Q8<span class="n" id="nS18"></span></button>
-        <button class="btn" id="mS19">Q9<span class="n" id="nS19"></span></button>
-        <button class="btn" id="mS20">Q10<span class="n" id="nS20"></span></button>
+        <button class="btn" id="mS15">M5b<span class="n" id="nS15"></span></button>
+        <button class="btn" id="mS16">M6b<span class="n" id="nS16"></span></button>
+        <button class="btn" id="mS17">M7b<span class="n" id="nS17"></span></button>
+        <button class="btn" id="mS18">M8<span class="n" id="nS18"></span></button>
+        <button class="btn" id="mS19">M9<span class="n" id="nS19"></span></button>
+        <button class="btn" id="mS20">M10<span class="n" id="nS20"></span></button>
         <div class="grp-label">Review</div>
       <button class="btn" id="mLeads">Open leads<span class="n" id="nLeads"></span></button>
       <button class="btn" id="mRepeat">Missed 2+ times<span class="n" id="nRepeat"></span></button>
@@ -7379,9 +7379,9 @@ const QUESTIONS = [
 ];
 
 const QUIZ_KEY = 'ti-m1-3-v2';
-const WEEKS = {1:'Intro to Threat Intelligence', 2:'Types of Threat Intelligence', 3:'Cyber Threat Landscape', 4:'Data Collection and Sources', 5:'Threat Intelligence Platforms', 6:'Threat Intelligence Analysis', 7:'Threat Hunting and Detection', 15:'Quiz 5, 6 · TI Platforms', 16:'Quiz 5, 6 · TI Analysis', 17:'Quiz 7 · Threat Hunting', 18:'Quiz 8 · Sharing and Collaboration', 19:'Quiz 9 · Incident Response', 20:'Quiz 10 · Future Trends'};
+const WEEKS = {1:'Intro to Threat Intelligence', 2:'Types of Threat Intelligence', 3:'Cyber Threat Landscape', 4:'Data Collection and Sources', 5:'Threat Intelligence Platforms', 6:'Threat Intelligence Analysis', 7:'Threat Hunting and Detection', 15:'Threat Intelligence Platforms (more)', 16:'Threat Intelligence Analysis (more)', 17:'Threat Hunting and Detection (more)', 18:'Threat Intelligence Sharing and Collaboration', 19:'Incident Response', 20:'Future Trends and Continuous Learning'};
 const MODS = [1,2,3,4,5,6,7,15,16,17,18,19,20];
-const ML = w => w > 9 ? 'Q' + (w - 10) : 'M'+w;
+const ML = w => w > 9 ? 'M' + (w - 10) + (w < 18 ? 'b' : '') : 'M'+w;
 const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
 
 /* ---------- helpers ---------- */
@@ -7861,8 +7861,8 @@ $('mKT').addEventListener('click', () => { const s = shuf(ids(q => q.src === 'kt
 $('mNew').addEventListener('click', () => { const s = shuf(ids(q => q.src === 'new')); startRound(s, 'New questions (' + s.length + ')', 'new'); });
 MODS.forEach(w => $('mW'+w).addEventListener('click', () => { const s = ids(q => q.wk === w); startRound(s, ML(w) + ' ' + WEEKS[w] + ' (' + s.length + ')', 'w' + w); }));
 MODS.forEach(w => { const b = $('mS'+w); if(b) b.addEventListener('click', () => { const s = shuf(ids(q => q.wk === w && q.src === 'kt')); if(s.length) startRound(s, ML(w) + ' samples (' + s.length + ')', 's' + w); }); });
-$('mC78').addEventListener('click', () => { const s = shuf(ids(q => q.wk === 17 || q.wk === 18)); startRound(s, 'Quiz 7, 8 all (' + s.length + ')', 'c78'); });
-$('mC78s').addEventListener('click', () => { const s = shuf(ids(q => (q.wk === 17 || q.wk === 18) && q.src === 'kt')); startRound(s, 'Quiz 7, 8 samples (' + s.length + ')', 'c78s'); });
+$('mC78').addEventListener('click', () => { const s = shuf(ids(q => q.wk === 17 || q.wk === 18)); startRound(s, 'M7 to M8 all (' + s.length + ')', 'c78'); });
+$('mC78s').addEventListener('click', () => { const s = shuf(ids(q => (q.wk === 17 || q.wk === 18) && q.src === 'kt')); startRound(s, 'M7 to M8 samples (' + s.length + ')', 'c78s'); });
 $('mLeads').addEventListener('click', () => { const s = (lastHistory || computeHistory()).leads; if(s.length) startRound(s.slice(), 'Open leads (' + s.length + ')', 'leads'); });
 $('mRepeat').addEventListener('click', () => { const s = (lastHistory || computeHistory()).repeat; if(s.length) startRound(s.slice(), 'Missed 2+ times (' + s.length + ')', 'repeat'); });
 $('retryBtn').addEventListener('click', () => {
