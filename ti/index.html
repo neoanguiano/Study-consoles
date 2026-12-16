@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 
 <title>TI Study Console</title>
+<meta name="claude:search" content="A dark security console style study page for a threat intelligence course. It has Listen, Random and Test tabs: read aloud study blocks, a random mix, and practice tests with long case scenarios picked per module. It looks like a SOC triage screen with alerts, leads and session history.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -200,6 +201,13 @@
   .tab:focus-visible,.lchip:focus-visible,.lp:focus-visible,.lbtn:focus-visible{outline:2px solid var(--tape);outline-offset:2px;}
   .view{display:flex;flex-direction:column;gap:14px;}
   .lchips{display:flex;gap:8px;flex-wrap:wrap;}
+    .case-pick{grid-column:1/-1;flex-basis:100%;display:grid;gap:10px;}
+    .case-chips{display:flex;gap:8px;flex-wrap:wrap;}
+    .case-go{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+    .case-go select{font-family:var(--mono);font-size:12.5px;background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:8px;}
+    .case-lbl{font-family:var(--mono);font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;}
+    .case-old{grid-column:1/-1;flex-basis:100%;font-family:var(--mono);font-size:12px;color:var(--dim);}
+    .case-old summary{cursor:pointer;padding:6px 0;}
     .lgrp,.grp-label{flex-basis:100%;grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:6px;border-top:1px solid var(--line);padding-top:8px;}
   .lcnt{margin-left:6px;color:var(--faint);font-variant-numeric:tabular-nums;}
   .lchip[aria-pressed="true"] .lcnt{color:var(--tape);}
@@ -262,7 +270,7 @@
       <span>SCOPE <b>M1 to M10</b></span>
       <span>ALERTS <b id="bankCount">0</b></span>
       <span>INDEX <b id="custody">connecting...</b></span>
-      <span>BUILD <b id="buildStamp">15-12-2026 7:13 pm</b></span>
+      <span>BUILD <b id="buildStamp">16-12-2026 10:22 am</b></span>
     </div>
     <p class="subhead"><b>Listen</b> plays each block: the answer, two short stories, then the takeaway. <b>Test</b>: every alert is a theory question. Alerts tagged SAMPLE are rebuilt from your professor's Knowledge Tests; NEW ones come from the slides. Answers are logged as you go, so you can close this and resume later. Got one right by guessing? Tap "I guessed this" after answering and it is logged as a gap, not a hit.</p>
   </header>
@@ -374,6 +382,7 @@
         
         
         
+        
         <div class="grp-label">Samples by unit</div>
         <button class="btn" id="mS1">M1<span class="n" id="nS1"></span></button>
         <button class="btn" id="mS2">M2<span class="n" id="nS2"></span></button>
@@ -385,7 +394,17 @@
         <button class="btn" id="mS18">M8<span class="n" id="nS18"></span></button>
         <button class="btn" id="mS19">M9<span class="n" id="nS19"></span></button>
         <button class="btn" id="mS20">M10<span class="n" id="nS20"></span></button>
-        <div class="grp-label">Cases</div>
+        <div class="grp-label">Cases · long exam style</div>
+        <div class="case-pick" id="casePick">
+          <div class="case-chips"><button class="lchip cchip" type="button" data-m="1" aria-pressed="false">M1<span class="lcnt" id="cc1"></span></button><button class="lchip cchip" type="button" data-m="2" aria-pressed="false">M2<span class="lcnt" id="cc2"></span></button><button class="lchip cchip" type="button" data-m="3" aria-pressed="false">M3<span class="lcnt" id="cc3"></span></button><button class="lchip cchip" type="button" data-m="4" aria-pressed="false">M4<span class="lcnt" id="cc4"></span></button><button class="lchip cchip" type="button" data-m="5" aria-pressed="false">M5<span class="lcnt" id="cc5"></span></button><button class="lchip cchip" type="button" data-m="6" aria-pressed="false">M6<span class="lcnt" id="cc6"></span></button><button class="lchip cchip" type="button" data-m="7" aria-pressed="false">M7<span class="lcnt" id="cc7"></span></button><button class="lchip cchip" type="button" data-m="8" aria-pressed="false">M8<span class="lcnt" id="cc8"></span></button><button class="lchip cchip" type="button" data-m="9" aria-pressed="false">M9<span class="lcnt" id="cc9"></span></button><button class="lchip cchip" type="button" data-m="10" aria-pressed="false">M10<span class="lcnt" id="cc10"></span></button></div>
+          <div class="case-go">
+            <button class="btn" id="caseAll" type="button">Select all</button>
+            <label class="case-lbl" for="caseWhich">Questions</label>
+            <select id="caseWhich"><option value="all">All cases</option><option value="kt">Samples only</option><option value="leads">Open leads only</option></select>
+            <button class="btn primary" id="caseStart" type="button" disabled>Start cases<span class="n" id="caseN"></span></button>
+          </div>
+        </div>
+        <details class="case-old"><summary>Earlier shortcuts</summary><div class="mode-grid">
         <button class="btn" id="mW15">M5 cases · Platforms<span class="n" id="nW15"></span></button>
         <button class="btn" id="mW16">M6 cases · Analysis<span class="n" id="nW16"></span></button>
         <button class="btn" id="mW17">M7 cases · Threat Hunting<span class="n" id="nW17"></span></button>
@@ -394,6 +413,7 @@
         <button class="btn" id="mS17">M7 cases samples<span class="n" id="nS17"></span></button>
         <button class="btn primary" id="mC78">M7 cases + M8 all<span class="n" id="nC78"></span></button>
         <button class="btn" id="mC78s">M7 cases + M8 samples<span class="n" id="nC78s"></span></button>
+        <button class="btn" id="mC78l">M7 cases + M8 leads<span class="n" id="nC78l"></span></button>
         
         
         
@@ -401,6 +421,7 @@
         
         
         
+        </div></details>
         <div class="grp-label">Review</div>
       <button class="btn" id="mLeads">Open leads<span class="n" id="nLeads"></span></button>
       <button class="btn" id="mRepeat">Missed 2+ times<span class="n" id="nRepeat"></span></button>
@@ -7397,13 +7418,2115 @@ const QUESTIONS = [
 ],
 "ans": 0,
 "exp": "Hunt execution includes gap analysis and sensor deployment, analytic execution, and detection, tuning and triage."
+},
+{
+"id": "c1-01",
+"wk": 11,
+"src": "kt",
+"type": "single",
+"q": "Marisol joins a logistics company in Brampton and finds the security team pays for a feed of fifty thousand malicious IP addresses. Nobody has checked which of them ever touch the company's network, the feed has never changed a firewall rule, and the manager says they are \"covered\" because the subscription renewed last month. Marisol is asked what is missing. What should she say?",
+"opts": [
+"Analysis that puts the feed in context and drives a decision",
+"A second paid feed to confirm the addresses in the first",
+"Twelve months of storage for the feed inside the SIEM",
+"Sharing the full raw feed with every partner company"
+],
+"ans": 0,
+"exp": "Raw data only becomes threat intelligence once it is analyzed, made relevant to the organization, and acted on."
+},
+{
+"id": "c1-02",
+"wk": 11,
+"src": "kt",
+"type": "single",
+"q": "After a ransomware scare at a credit union in Guelph, analyst Bram builds a report with four findings: the group behind it wants money, it usually targets small financial institutions, it steals passwords by dumping memory, and one laptop held a file hash that matches its known loader. His manager asks which single finding is an Indicator of Compromise. Which one?",
+"opts": [
+"The file hash on the laptop matching the known loader",
+"The group's goal of making money from small institutions",
+"The group's habit of dumping memory to steal passwords",
+"The type of financial institution the group tends to target"
+],
+"ans": 0,
+"exp": "IoCs are artifacts found in logs or systems, like hashes, IPs, domains and URLs. Goals and methods are motives or TTPs."
+},
+{
+"id": "c1-03",
+"wk": 11,
+"src": "kt",
+"type": "single",
+"q": "Rhiannon is writing up how an attacker behaved inside a law firm in Ottawa. She notes that the attacker wanted administrator access, that they got it by dumping passwords from memory, and that they ran the same command from the same folder two minutes after landing on each server. Her manager asks what these three notes describe together. What should she answer?",
+"opts": [
+"The attacker's tactics, techniques, and procedures",
+"The attacker's indicators of compromise in the logs",
+"The attacker's position on the cyber threat landscape",
+"The attacker's maturity level in the intelligence model"
+],
+"ans": 0,
+"exp": "The goal is the tactic, the method is the technique, and the exact repeated steps are the procedure: together, TTPs."
+},
+{
+"id": "c1-04",
+"wk": 11,
+"src": "kt",
+"type": "single",
+"q": "A defence parts supplier in Montreal discovers that someone has been quietly reading its engineers' email for a year and a half. The intruders were well funded, linked to a foreign government, avoided every alert, and only copied design documents. A junior analyst calls it a ransomware crew because the damage was serious. How should the security lead correct him?",
+"opts": [
+"It is an advanced persistent threat, defined by stealth and long presence",
+"It is a hacktivist group, defined by its political protest messages",
+"It is an unaware insider, defined by accidental harm from staff",
+"It is a script kiddie, defined by amusement and social validation"
+],
+"ans": 0,
+"exp": "Long, hidden, well funded presence for political or business goals is the mark of an APT."
+},
+{
+"id": "c1-05",
+"wk": 11,
+"src": "kt",
+"type": "single",
+"q": "A hospital in Hamilton launches its first intelligence team. On day one, the new lead Teodoro subscribes to forty feeds, connects them all to the SIEM, and asks analysts to start reading alerts. Within a week the team is buried in noise about retail and gaming threats. A consultant says the team skipped the stage that should have come first. Which stage was skipped?",
+"opts": [
+"Planning, where the business defines what it needs to know",
+"Collection, where sources that match the requirements are chosen",
+"Processing, where irrelevant data is filtered and structured",
+"Feedback, where each earlier step is reviewed and improved"
+],
+"ans": 0,
+"exp": "Planning comes first in the lifecycle, so collection has a purpose and noise stays low."
+},
+{
+"id": "c1-06",
+"wk": 11,
+"src": "kt",
+"type": "single",
+"q": "Two tech companies in Waterloo compare their intelligence programs. Firm A has a dedicated team that writes its own findings and shares them with peer companies every week. Firm B does the same, but also runs machine learning models that predict next month's attacks and publishes research the whole security community uses. Which statement places them correctly?",
+"opts": [
+"Firm A is Level 4, Managed; Firm B is Level 5, Optimized",
+"Firm A is Level 3, Defined; Firm B is Level 4, Managed",
+"Firm A is Level 5, Optimized; Firm B is Level 4, Managed",
+"Both firms sit at Level 3, Defined, with formal policies"
+],
+"ans": 0,
+"exp": "Producing and sharing is Managed. Adding prediction and contributing back to the community is Optimized."
+},
+{
+"id": "c1-07",
+"wk": 11,
+"src": "kt",
+"type": "single",
+"q": "At a university in Kingston, no tool has raised an alert for months. Even so, Imogen assumes an attacker might already be inside. She plans searches across the servers, finds a scheduled task with an odd name that runs at four in the morning, and works with incident response to remove it. Which role best describes the work Imogen did?",
+"opts": [
+"Threat hunter, searching proactively for threats that evaded tools",
+"Threat intelligence analyst, profiling actors for decision makers",
+"Cyber threat researcher, publishing findings for the community",
+"Compliance auditor, checking controls against written policy"
+],
+"ans": 0,
+"exp": "Hunters work from an assume breach mindset and search proactively without waiting for alerts."
+},
+{
+"id": "c1-08",
+"wk": 11,
+"src": "kt",
+"type": "single",
+"q": "After a breach at an accounting firm in Markham, Desmond draws the attack as a straight line: research on staff, a tailored document, an email, the document running, a hidden task, a check in with an outside server, and finally stolen files. He sees that stopping the email would have stopped everything after it. Which model did he use?",
+"opts": [
+"The Cyber Kill Chain, a linear sequence of attack stages",
+"MITRE ATT&CK, a large matrix of real world techniques",
+"The ODNI Cyber Threat Framework, a shared vocabulary for agencies",
+"STIX and TAXII, a pair of standards for sharing intelligence"
+],
+"ans": 0,
+"exp": "The Kill Chain is the linear model; breaking any link stops the stages after it."
+},
+{
+"id": "c1-09",
+"wk": 11,
+"src": "kt",
+"type": "single",
+"q": "A bank in Toronto and a credit union in Halifax want to swap phishing indicators every hour. They agree on one format so each platform reads every entry the same way, and one delivery method so the data moves automatically over HTTPS without anyone emailing spreadsheets. Their engineers spend a week in training to set it up. What did they adopt?",
+"opts": [
+"A shared structure for the data and a protocol to transport it",
+"A linear model of attack stages and a matrix of techniques",
+"A maturity model for programs and a set of program KPIs",
+"A sandbox for suspicious links and a file scanning service"
+],
+"ans": 0,
+"exp": "STIX gives the structure and TAXII moves it. The trade off is training and extra systems."
+},
+{
+"id": "c1-10",
+"wk": 11,
+"src": "kt",
+"type": "single",
+"q": "Students at Sheridan want to practise watching attacks without risking a real network. Their instructor sets up an open source lab that builds a compromised Active Directory environment, runs attacker techniques mapped to MITRE ATT&CK, and sends every event to Splunk. A few advanced scenarios would need paid cloud or EDR services. What tool is the instructor using?",
+"opts": [
+"Splunk Attack Range, an open source attack emulation lab",
+"A paid Splunk feed listing live attacker infrastructure",
+"A dashboard that scores a SOC's intelligence maturity",
+"A sandbox that detonates suspicious email attachments"
+],
+"ans": 0,
+"exp": "Attack Range emulates attacks against Active Directory with ATT&CK techniques and Splunk logging."
+},
+{
+"id": "c1-11",
+"wk": 11,
+"src": "new",
+"type": "single",
+"q": "Liesel runs security at a dental chain in Brampton. Her manager asks why their risks differ from the bank across the street, since both use the same email provider. Liesel explains that the clinic worries most about ransomware that locks patient charts, while the bank worries most about stolen customer logins and wire fraud, and that their attackers and technology concerns differ too. What concept is she describing?",
+"opts": [
+"Each organization faces its own changing threat landscape",
+"Each organization sits at a different intelligence maturity level",
+"Each organization uses a different set of attacker TTPs",
+"Each organization follows a different intelligence lifecycle"
+],
+"ans": 0,
+"exp": "The threat landscape is the set of threats, risks and technology concerns specific to an industry, organization or person."
+},
+{
+"id": "c1-12",
+"wk": 11,
+"src": "new",
+"type": "single",
+"q": "Ezra, a help desk worker at a credit union in Guelph, finds a USB stick labelled \"bonuses\" in the parking lot. Hoping to return it, he plugs it into his work computer, and malware spreads to the file server. He never meant any harm and reported it himself the next morning. During the review, a colleague says Ezra cannot be counted as a threat actor. How should the review classify him?",
+"opts": [
+"As an unaware insider, since accidental harm still counts",
+"As no threat actor at all, since he had no intent",
+"As a malicious insider, since the harm came from inside",
+"As an advanced persistent threat, since the malware spread"
+],
+"ans": 0,
+"exp": "Threat actors include unaware insiders who cause harm by accident."
+},
+{
+"id": "c1-13",
+"wk": 11,
+"src": "new",
+"type": "single",
+"q": "An attacker keeps hitting a marketing agency in Toronto. Each time the team blocks an IP address, the attacker returns the next day from a new one. Analyst Odette notices the attacker always makes Microsoft Word open a hidden command window, and writes a rule for that behavior. Weeks and many new addresses later, her rule still fires. Why did her approach last longer?",
+"opts": [
+"Behavior is far harder for attackers to change than addresses",
+"Command windows are blocked by every firewall by default",
+"Word documents always carry the same hash across attacks",
+"Rules written for behavior need no logs or telemetry"
+],
+"ans": 0,
+"exp": "TTPs are much harder to change than IoCs like IPs and hashes, so detections built on them last longer."
+},
+{
+"id": "c1-14",
+"wk": 11,
+"src": "new",
+"type": "single",
+"q": "At a hospital in Ottawa, analyst Fenna has twelve thousand indicators from the morning's feeds. Her colleague has already removed everything about systems the hospital does not use and grouped the rest by ransomware family. Fenna now notices one group is entering hospitals through the exact remote access tool her own doctors use from home. Which lifecycle stage is Fenna working in?",
+"opts": [
+"Analysis, adding context until relevant actors emerge",
+"Processing, filtering and structuring the raw indicators",
+"Collection, choosing sources that match the requirements",
+"Dissemination, delivering findings to people who can act"
+],
+"ans": 0,
+"exp": "Her colleague did processing. Fenna adding context and finding the relevant actor is analysis."
+},
+{
+"id": "c1-15",
+"wk": 11,
+"src": "new",
+"type": "single",
+"q": "Lucan's team at a ski resort chain in Collingwood writes a detailed technical report about a new attack on booking systems. The report goes only to the board of directors, who cannot change a firewall or patch a server, and it sits unread for two weeks. A consultant says the right content went to the wrong audience. Which lifecycle stage failed?",
+"opts": [
+"Dissemination, delivering intelligence to people who can act",
+"Feedback, reviewing whether earlier steps were useful",
+"Analysis, adding context to processed data",
+"Planning, defining what the business needs to know"
+],
+"ans": 0,
+"exp": "Dissemination means getting intelligence to the people able to act on it."
+},
+{
+"id": "c1-16",
+"wk": 11,
+"src": "new",
+"type": "single",
+"q": "An electricity utility in Sudbury has a formal intelligence policy, feeds intelligence into its SOC and incident response, and knows the TTPs of groups that attack power companies. It reads plenty of reports but never writes or shares its own findings with other utilities. An auditor must place the program on the maturity model. Where does it belong?",
+"opts": [
+"Level 3, Defined",
+"Level 4, Managed",
+"Level 2, Foundational",
+"Level 5, Optimized"
+],
+"ans": 0,
+"exp": "Formal policy and integration without producing or sharing is Defined. Producing and sharing would make it Managed."
+},
+{
+"id": "c1-17",
+"wk": 11,
+"src": "new",
+"type": "single",
+"q": "A grocery chain in Oshawa has written procedures and one analyst who handles urgent threats as they arrive. There is no formal intelligence policy, and the analyst rarely talks to the network or incident teams. A new manager thinks the chain is at Level 1 because it feels disorganized. What is the more accurate placement?",
+"opts": [
+"Level 2, Foundational",
+"Level 1, Initial",
+"Level 3, Defined",
+"Level 4, Managed"
+],
+"ans": 0,
+"exp": "Standard procedures with simple internal analysis is Foundational. Initial has no formal process at all."
+},
+{
+"id": "c1-18",
+"wk": 11,
+"src": "new",
+"type": "single",
+"q": "Two team members at a children's hospital study the same new ransomware group. Corbin spends three weeks reverse engineering its malware with colleagues abroad and publishes free detection rules for every hospital. Wren reads the group's forum posts, profiles its TTPs, and gives her own SOC a one page brief by noon. Which pairing is correct?",
+"opts": [
+"Corbin is the researcher; Wren is the intelligence analyst",
+"Corbin is the intelligence analyst; Wren is the researcher",
+"Corbin is the threat hunter; Wren is the researcher",
+"Both are threat hunters working from an assume breach mindset"
+],
+"ans": 0,
+"exp": "Researchers study emerging threats deeply and publish for the community. Analysts profile threats and deliver to their own decision makers."
+},
+{
+"id": "c1-19",
+"wk": 11,
+"src": "new",
+"type": "single",
+"q": "A two person security team at an insurance broker in Mississauga tries to map all of its detections against MITRE ATT&CK in one month. There are hundreds of techniques, and by week two they give up. Their larger competitor uses the same framework to find exactly which techniques it misses and fixes the top three. What does this show about ATT&CK?",
+"opts": [
+"It is detailed and actionable, but its size makes adoption hard",
+"It is clear and linear, but light on advanced attack detail",
+"It is broad for government, but hard for small businesses",
+"It shares data consistently, but needs training and extra systems"
+],
+"ans": 0,
+"exp": "ATT&CK's strength is detail; its weakness is complexity and size. The other trade offs belong to the Kill Chain, ODNI, and STIX and TAXII."
+},
+{
+"id": "c1-20",
+"wk": 11,
+"src": "new",
+"type": "single",
+"q": "A marketing firm in Toronto still keeps personal data it scraped in 2019, just in case it becomes useful. Separately, an analyst there forwarded a paid vendor report to three partner companies to be helpful. An auditor lists both problems. Which pair of considerations did the firm break?",
+"opts": [
+"Data retention for the old data, intellectual property for the report",
+"Consent and disclosure for the old data, sovereignty for the report",
+"Intellectual property for the old data, data retention for the report",
+"Compliance with the SEC for both the old data and the report"
+],
+"ans": 0,
+"exp": "Keeping data longer than needed breaks retention. Sharing a licensed report breaks intellectual property rights."
+},
+{
+"id": "c2-01",
+"wk": 12,
+"src": "kt",
+"type": "single",
+"q": "A driver for a trucking company in Mississauga forwards an email saying his paycheque is on hold, with a link to sign in. Help desk worker Nils does not want to open it on his own laptop. He needs a free service that opens the link in a sandbox and shows its reputation, every HTTP redirect, and the technology behind the final page. Which tool fits?",
+"opts": [
+"Urlscan.io, which browses the link safely and reports its details",
+"Any.run, used here only to run a downloaded attachment",
+"OPSWAT Secure Score, which rates the company's overall posture",
+"A SIEM dashboard that charts last month's phishing volume"
+],
+"ans": 0,
+"exp": "Urlscan.io opens the site in a sandbox and reports reputation, redirects, and technology."
+},
+{
+"id": "c2-02",
+"wk": 12,
+"src": "kt",
+"type": "single",
+"q": "A Canadian bank plans to buy a smaller bank in Mexico. Board member Ingrid asks the intelligence team for help deciding. She receives two pages describing which criminal groups target banks in that region and what an attack could cost the deal, with no IP addresses or malware names. The board delays the purchase. What type of intelligence did Ingrid receive?",
+"opts": [
+"Strategic, long term business risk written for executives",
+"Operational, profiles of actors and their running campaigns",
+"Tactical, exact indicators to block during an attack",
+"Technical, detail on how the exploits and malware work"
+],
+"ans": 0,
+"exp": "Strategic intelligence leaves out technical detail and supports business decisions."
+},
+{
+"id": "c2-03",
+"wk": 12,
+"src": "kt",
+"type": "single",
+"q": "For six months, analyst Kwame at an insurer in Waterloo has followed one ransomware group: its name, how it usually gets in, and its habit of striking before long weekends. This month he sees it switch from retailers to insurers, and he warns his team before Thanksgiving. A new colleague asks what kind of intelligence work this is. What should Kwame say?",
+"opts": [
+"Operational, profiling the actor and tracking its campaign",
+"Strategic, translating cyber risk into business impact",
+"Tactical, blocking indicators during a live attack",
+"Technical, documenting how the malware loader decrypts"
+],
+"ans": 0,
+"exp": "Operational intelligence is mid term and follows who the actor is and what campaign it is running."
+},
+{
+"id": "c2-04",
+"wk": 12,
+"src": "kt",
+"type": "single",
+"q": "Junior analyst Pascale at a city government needs to defend against one specific group but does not know where to start. She opens a vendor report in which the group's techniques are already mapped, each with a recommended mitigation, produced by a research team that also gives away free tools such as a PlugX decryptor. Which vendor produced it?",
+"opts": [
+"Palo Alto Networks, through its Unit 42 research team",
+"CrowdStrike, through telemetry from its EDR agents",
+"Cisco Talos, through its network and email products",
+"Symantec, through its large network of attack sensors"
+],
+"ans": 0,
+"exp": "Unit 42 publishes ATOMs, Actionable Threat Objects and Mitigations, and free tools like DecryptPlugX."
+},
+{
+"id": "c2-05",
+"wk": 12,
+"src": "kt",
+"type": "single",
+"q": "A spam campaign starts in Europe at dawn. By the time staff arrive at a hospital in Kitchener, its email gateway already blocks it. Network engineer Arlo asks how the vendor's team learned so fast. The answer is not a secret lab: the vendor's routers, switches, firewalls and email security products sit on networks almost everywhere. Which vendor and advantage is this?",
+"opts": [
+"Cisco Talos, seeing traffic through widely deployed Cisco products",
+"Mandiant, learning from years of breach response work",
+"Kaspersky, delivering STIX and TAXII feeds to SIEM tools",
+"CrowdStrike, learning from its customers' endpoint agents"
+],
+"ans": 0,
+"exp": "Talos's large ingestion surface comes from Cisco gear deployed across so many networks."
+},
+{
+"id": "c2-06",
+"wk": 12,
+"src": "kt",
+"type": "single",
+"q": "Analyst Rosalind at a Toronto bank wants to warn a partner bank in Germany about a phishing campaign. The sample emails include customers' names and home addresses. She keeps the malicious links and sender domains, removes the personal details, and only then shares the package. Her manager asks why she spent extra time on it. What is the best answer?",
+"opts": [
+"To avoid privacy violations under laws like the GDPR",
+"To make the indicators load faster in the partner's TIP",
+"To hide the indicators from the partner bank's analysts",
+"Because the STIX standard refuses any personal fields"
+],
+"ans": 0,
+"exp": "Data governance and anonymization keep sharing within privacy laws."
+},
+{
+"id": "c2-07",
+"wk": 12,
+"src": "kt",
+"type": "single",
+"q": "A scanner at a logistics firm in Milton finds three hundred open vulnerabilities, and lead Gustav can patch only twenty this weekend. His colleague wants to patch the twenty with the highest severity scores. Gustav instead checks intelligence showing six of the flaws are being used by attackers right now, and patches those six first. What is Gustav's reasoning?",
+"opts": [
+"Fix the flaws being actively exploited before higher scored ones",
+"Fix the highest severity scores first, regardless of activity",
+"Fix only flaws that appear in the vendor's monthly advisory",
+"Fix the oldest flaws first, since they have waited longest"
+],
+"ans": 0,
+"exp": "Threat intelligence improves vulnerability management by adding real world exploitation context."
+},
+{
+"id": "c2-08",
+"wk": 12,
+"src": "kt",
+"type": "single",
+"q": "A retailer in Mississauga trusts its intelligence platform's prediction list completely. The platform rates one flaw as low risk, so the team waits. The exploit was only being discussed in a private forum the platform could not read. A rival's analyst who also reads those forums moved the same flaw to the top. What pitfall hurt the first retailer?",
+"opts": [
+"Missing insights that only human expertise can add",
+"Producing too few indicators for analysts to act on",
+"Slowing down its weekly vulnerability scans",
+"Breaking compatibility with its STIX and TAXII feeds"
+],
+"ans": 0,
+"exp": "Over relying on automated platforms misses context that human analysts can supply."
+},
+{
+"id": "c2-09",
+"wk": 12,
+"src": "kt",
+"type": "single",
+"q": "Canada joins new sanctions against a foreign country on a Tuesday. Analyst Thaddeus at a pipeline company in Calgary knows state backed groups often retaliate, so he raises monitoring that day. Two weeks later he catches those groups probing his network. A competitor that treated the sanctions as business news is breached. Which domain did Thaddeus use?",
+"opts": [
+"Geopolitical intelligence on nation state actors and conflict",
+"Industry specific intelligence on pipeline sector threats",
+"Technical intelligence on how state malware is built",
+"Tactical intelligence on indicators from the probes"
+],
+"ans": 0,
+"exp": "Geopolitical intelligence covers threats shaped by political, economic and social forces."
+},
+{
+"id": "c2-10",
+"wk": 12,
+"src": "kt",
+"type": "single",
+"q": "CFO Henrietta at a hospital in Kingston must renew the cyber insurance policy. Intelligence shows ransomware hits other Ontario hospitals almost every month, while lost laptops are rare. She makes sure the new policy fully covers ransomware recovery. In the spring the hospital is hit, and the policy pays. How did intelligence help her?",
+"opts": [
+"It showed which threats hit similar organizations, guiding coverage",
+"It lowered the premium automatically through vendor discounts",
+"It let the insurer read the hospital's SIEM in real time",
+"It removed the need for insurance after the first breach"
+],
+"ans": 0,
+"exp": "Knowing likely threats lets leaders adjust or renegotiate coverage toward real risks."
+},
+{
+"id": "c2-11",
+"wk": 12,
+"src": "new",
+"type": "single",
+"q": "Hana runs IT for a dental clinic in Oakville. An invoice arrives from an unknown supplier. She uploads the attachment to a free sandbox that runs it and watches its behavior, and sees it try to download more malware from a server overseas within seconds. A friend at another clinic opened the same invoice on his laptop. Which free tool did Hana use?",
+"opts": [
+"Any.run",
+"Urlscan.io",
+"OPSWAT Secure Score",
+"Cisco Talos"
+],
+"ans": 0,
+"exp": "Any.run runs files or websites and shows whether they behave in risky ways."
+},
+{
+"id": "c2-12",
+"wk": 12,
+"src": "new",
+"type": "single",
+"q": "At two in the morning, phishing emails pour into a university in Hamilton from five domains. Night shift analyst Severin pulls the domains and IPs from the feed and blocks them on the email gateway and firewall within ten minutes. At another university, the manager wants a full history of the group before anyone acts, and students give away passwords. What type of intelligence did Severin use?",
+"opts": [
+"Tactical, exact indicators used to change controls right away",
+"Operational, a profile of the group and its campaign",
+"Strategic, business risk written for university leaders",
+"Technical, an explanation of how the phishing kit works"
+],
+"ans": 0,
+"exp": "Tactical intelligence is short term and drives real time control changes."
+},
+{
+"id": "c2-13",
+"wk": 12,
+"src": "new",
+"type": "single",
+"q": "Malware analyst Ottilie at a telecom in Montreal takes apart a ransomware loader and writes down exactly how it hides its payload in memory. Engineers use her notes to build a detection that catches the loader before the payload runs. Another company only knew the malware's name and hash, and lost track of it after a recompile. What type of intelligence did Ottilie produce?",
+"opts": [
+"Technical, explaining how the exploit and malware work",
+"Tactical, giving domains to block during the attack",
+"Operational, profiling the group's ongoing campaign",
+"Strategic, framing the risk for executive planning"
+],
+"ans": 0,
+"exp": "Technical intelligence explains attack vectors and how malware works."
+},
+{
+"id": "c2-14",
+"wk": 12,
+"src": "new",
+"type": "single",
+"q": "Security lead Anouk at an online furniture store tells executives a server has a critical remote code execution flaw. She gets blank faces and the fix is pushed to next quarter. A month later she explains that the same flaw could stop online orders for three days and cost about two million dollars, and the fix is approved that afternoon. What changed?",
+"opts": [
+"She translated the technical risk into business impact",
+"She added exploit details and the full CVSS vector",
+"She sent the report only to the SOC instead",
+"She waited until the flaw was exploited elsewhere"
+],
+"ans": 0,
+"exp": "Strategic reports must speak in cost, downtime and business risk."
+},
+{
+"id": "c2-15",
+"wk": 12,
+"src": "new",
+"type": "single",
+"q": "A security vendor in Ottawa runs thousands of honeypots around the world, pools all their data into one store, and has analysts find a new phishing campaign inside it. The team turns the finding into an indicator list and sends it to customers through a feed. One customer reports half the list is harmless shared hosting, and the vendor filters better next time. Which step is the customer's report?",
+"opts": [
+"Feedback and iteration, improving the next round",
+"Threat intelligence distribution, sending the feed out",
+"Data aggregation, pooling data into one central store",
+"Broad data collection, gathering from honeypots"
+],
+"ans": 0,
+"exp": "The six steps are collection, aggregation, analysis, creation, distribution, and feedback and iteration."
+},
+{
+"id": "c2-16",
+"wk": 12,
+"src": "new",
+"type": "single",
+"q": "Mining company lead Florian calls a vendor right after a breach in Sudbury. Its responders recognize the attacker within a day, because they have cleaned up after the same group at other companies. Later Florian subscribes so those lessons reach him every day through the vendor's iSight platform. Which vendor is this, and what is its main source?",
+"opts": [
+"Mandiant, built from years of responding to major breaches",
+"CrowdStrike, built from its customers' EDR telemetry",
+"Symantec, built from AI across huge attack sensor data",
+"Kaspersky, built from STIX feeds into SIEM and SOAR"
+],
+"ans": 0,
+"exp": "FireEye, now Mandiant, built its intelligence from breach response, delivered through iSight."
+},
+{
+"id": "c2-17",
+"wk": 12,
+"src": "new",
+"type": "single",
+"q": "A law firm in Toronto runs endpoint agents from one vendor on every laptop. One morning, a laptop at an unrelated company in Vancouver is hit by a new attack. By lunch, the law firm's laptops already block it, because that other company's endpoint taught the vendor what to look for. Which vendor model explains this?",
+"opts": [
+"CrowdStrike, turning EDR telemetry from customers into intelligence",
+"Cisco Talos, watching traffic through routers and switches",
+"Mandiant, learning from breach response engagements",
+"Palo Alto Networks, publishing ATOMs through Unit 42"
+],
+"ans": 0,
+"exp": "CrowdStrike's intelligence comes from IoCs and TTPs seen in its own EDR telemetry."
+},
+{
+"id": "c2-18",
+"wk": 12,
+"src": "new",
+"type": "single",
+"q": "Derek works at a software company listed on a United States stock exchange. A serious breach is confirmed on Monday. Because his team practised the reporting process every quarter, legal and security file the required disclosure on time. A similar company that never practised misses the deadline and faces penalties. What does the slide say helps meet these rules?",
+"opts": [
+"Routine training on mandated reporting processes",
+"Waiting until the investigation is fully closed",
+"Sharing the breach only with industry partners",
+"Buying a larger cyber insurance policy first"
+],
+"ans": 0,
+"exp": "Rules like the SEC's require timely reporting, and routine training makes it possible."
+},
+{
+"id": "c2-19",
+"wk": 12,
+"src": "new",
+"type": "single",
+"q": "A small credit union in Guelph has one analyst and a tight budget. Instead of an expensive global feed built for huge banks, she picks one focused on North American financial institutions, so almost every alert concerns threats she might really face. A similar credit union bought the global feed and its analysts started ignoring it. Which principle did she follow?",
+"opts": [
+"Aligning intelligence to the organization's size, sector and region",
+"Tailoring controls and playbooks around current intelligence",
+"Customized threat modeling for one high risk region",
+"Industry specific intelligence shared by every sector"
+],
+"ans": 0,
+"exp": "Sources should fit the organization. Tailoring controls and customized modeling are different practices."
+},
+{
+"id": "c2-20",
+"wk": 12,
+"src": "new",
+"type": "single",
+"q": "A mining company has an office in a high risk region overseas. Security lead Ignatius builds a threat model just for that office, covering local criminal groups, state monitoring, and unstable internet, and writes a matching playbook. Executives travelling there get a short briefing on phone theft at the border, while factory staff get a different one. Which two practices are these?",
+"opts": [
+"Customized threat modeling, plus role specific training",
+"Aligning intelligence, plus compliance based focus",
+"Industry specific intelligence, plus macro collaboration",
+"Tailoring controls, plus strategic acquisition analysis"
+],
+"ans": 0,
+"exp": "Threat models built around a region's risks, and briefings curated for each role."
+},
+{
+"id": "c3-01",
+"wk": 13,
+"src": "kt",
+"type": "single",
+"q": "A group of teenagers breaks into a large technology company, copies part of its source code, and posts screenshots in a chat channel with thousands of followers. They ask for no money, they support no political cause, and they brag about the hack for days. A reporter asks an analyst what most likely drove them. What should the analyst say?",
+"opts": [
+"Amusement, curiosity, and social validation",
+"Political change and public awareness",
+"Geopolitical or economic gain for a state",
+"Personal profit from selling the code"
+],
+"ans": 0,
+"exp": "Script kiddies like LAPSUS$ act for fun and recognition, even against major targets."
+},
+{
+"id": "c3-02",
+"wk": 13,
+"src": "kt",
+"type": "single",
+"q": "Bookkeeper Delphine in Hamilton receives an email saying her antivirus renewed for five hundred dollars, with a phone number to cancel. She calls, and a friendly agent walks her through installing remote access software to process the refund, then takes over her computer. Her coworker checked the real antivirus account instead and found no renewal. What tactic was used on Delphine?",
+"opts": [
+"Telephone oriented attack delivery, where a call delivers the attack",
+"QR code phishing, where a printed code hides the destination",
+"A deepfake video call impersonating the company's CFO",
+"SIM swapping, where her phone number moves to a new card"
+],
+"ans": 0,
+"exp": "TOAD stands for Telephone Oriented Attack Delivery, a vishing tactic."
+},
+{
+"id": "c3-03",
+"wk": 13,
+"src": "kt",
+"type": "single",
+"q": "Reports claim that millions of internet connected toothbrushes were hijacked and used together to flood a website with traffic until it went offline. The slide admits the story may not be true, but keeps it as an example. Office manager Yusra in Brampton then counts the smart cameras, thermostats and fridge on her company network. What risk is the example meant to show?",
+"opts": [
+"Any connected device can be recruited into a botnet for DDoS",
+"Toothbrush firmware can break modern encryption algorithms",
+"Smart devices create deepfakes that sway public opinion",
+"Connected appliances act as honeypots for defenders"
+],
+"ans": 0,
+"exp": "Every connected device adds attack surface that can be conscripted into a botnet."
+},
+{
+"id": "c3-04",
+"wk": 13,
+"src": "kt",
+"type": "single",
+"q": "Network engineer Cosimo at a government department notices the Cisco routers sending their configuration to an unknown server overseas. Investigation shows attackers got in through weak SNMP settings and an old router flaw, then installed custom malware so they could stay and keep collecting data. The group is linked to the Russian state. Which group and malware does this match?",
+"opts": [
+"Fancy Bear, persisting with Jaguar Tooth",
+"Scattered Spider, deploying BlackCat ransomware",
+"OilRig, hiding traffic inside DNS lookups",
+"LAPSUS$, posting screenshots of stolen code"
+],
+"ans": 0,
+"exp": "Fancy Bear exploits weak SNMP and CVE-2017-6742, then installs Jaguar Tooth."
+},
+{
+"id": "c3-05",
+"wk": 13,
+"src": "kt",
+"type": "single",
+"q": "Someone calls the help desk at a casino company pretending to be the CFO. Agent Remy moves the executive's phone number to a new SIM card. The caller then registers their own MFA device, installs remote management software, steals data, and finally launches BlackCat ransomware across the network. Which group's playbook is this?",
+"opts": [
+"Scattered Spider, combining help desk deception and ransomware",
+"Fancy Bear, exploiting router flaws for long term access",
+"OilRig, using business email compromise and DNS tunneling",
+"A hacktivist group defacing websites for a political cause"
+],
+"ans": 0,
+"exp": "Scattered Spider uses help desk social engineering, SIM swaps, rogue MFA and BlackCat, also called ALPHV."
+},
+{
+"id": "c3-06",
+"wk": 13,
+"src": "kt",
+"type": "single",
+"q": "Analyst Keira at an energy company in Calgary sees one server making thousands of DNS lookups for strange, very long subdomains of a single rarely seen domain. The firewall allowed it all because DNS is always permitted. The attackers had entered through a real supplier's hijacked email account. What technique were they using, and which group fits?",
+"opts": [
+"DNS tunneling for control and exfiltration, typical of OilRig",
+"Router implants for persistence, typical of Fancy Bear",
+"SIM swapping and rogue MFA, typical of Scattered Spider",
+"QR code phishing on parking tickets, typical of script kiddies"
+],
+"ans": 0,
+"exp": "OilRig, or APT34, hides command and control and stolen data inside DNS lookups."
+},
+{
+"id": "c3-07",
+"wk": 13,
+"src": "kt",
+"type": "single",
+"q": "An attacker emails a fake client invoice to receptionist Kelly at an accounting firm. It sits unopened in her inbox overnight. In the morning she opens it, the hidden code runs, exploits an old file sharing app, and gives the attacker a shell on her computer. Only later does the attacker add a hidden scheduled task. At which stage did the attacker first get in?",
+"opts": [
+"Exploitation, when the payload ran and gave a foothold",
+"Delivery, when the invoice landed in her inbox",
+"Installation, when the hidden scheduled task was created",
+"Command and Control, when the laptop called the attacker"
+],
+"ans": 0,
+"exp": "Delivery gets it there, exploitation runs it, installation makes it persist."
+},
+{
+"id": "c3-08",
+"wk": 13,
+"src": "kt",
+"type": "single",
+"q": "Developer Lucas at a startup in Waterloo accidentally pushes a cloud access key to a public code repository. Within hours an attacker finds it and logs into the company's cloud account. At another company, a storage bucket of customer files is left open to the public and simply downloaded. No firewall was broken in either case. What is the main entry vector here?",
+"opts": [
+"Misconfigurations and leaked secrets in the cloud",
+"Phishing calls placed to the company help desk",
+"Weak SNMP settings on the company's routers",
+"Malicious USB drives left in the parking lot"
+],
+"ans": 0,
+"exp": "In the cloud kill chain, misconfigurations and leaked secrets are the main way in."
+},
+{
+"id": "c3-09",
+"wk": 13,
+"src": "kt",
+"type": "single",
+"q": "An online bookstore's web server is found by automated malware written in Python. It grabs a configuration file holding the cloud keys and database password, using a PHPUnit flaw, CVE-2017-9841, to run code, and adds the server to a botnet. The SOC later alerts on requests ending in eval-stdin.php. What was the malware mainly after?",
+"opts": [
+"Credentials stored in exposed .env configuration files",
+"Router configuration files sent over SNMP",
+"Biometric templates stored for staff logins",
+"Source code stored in private Git repositories"
+],
+"ans": 0,
+"exp": "Androxgh0st targets .env files holding cloud keys, database passwords and API tokens."
+},
+{
+"id": "c3-10",
+"wk": 13,
+"src": "kt",
+"type": "single",
+"q": "In the second part of a Module 3 lab, student Jamie needs attacker activity inside Splunk Attack Range so she can search for the traces it leaves. In the first part she had only mapped a group's techniques on a navigator. Now she runs two tools that simulate real attacker behavior and generate telemetry. Which tools does she run?",
+"opts": [
+"PurpleSharp and Atomic Red Team, simulating attacker techniques",
+"Urlscan.io and Any.run, checking links and attachments",
+"The ATT&CK and D3FEND navigators, mapping techniques",
+"Ghidra and YARA, reverse engineering and matching files"
+],
+"ans": 0,
+"exp": "PurpleSharp and Atomic Red Team generate attack telemetry; the navigators are used in Part 1."
+},
+{
+"id": "c3-11",
+"wk": 13,
+"src": "new",
+"type": "single",
+"q": "Nurse Joanne in Barrie arrives for her shift and cannot open any patient charts, because an attack took the records system offline. Investigators confirm nothing was copied and no record was changed. At a pharmacy nearby, a different attacker quietly altered prescription doses but left the system running. Which pairing of the CIA triad is correct?",
+"opts": [
+"The hospital lost availability; the pharmacy lost integrity",
+"The hospital lost confidentiality; the pharmacy lost availability",
+"The hospital lost integrity; the pharmacy lost confidentiality",
+"Both lost confidentiality, since attackers reached their data"
+],
+"ans": 0,
+"exp": "Availability means systems work when needed; integrity means data is not altered."
+},
+{
+"id": "c3-12",
+"wk": 13,
+"src": "new",
+"type": "single",
+"q": "Systems administrator Gareth at a defence contractor in Ottawa is passed over for a promotion. Angry, he copies secret project files and sends them to a journalist. His coworker, leaving the same month, copies the customer database and sells it to a competitor. Which statement fits both people?",
+"opts": [
+"Both are malicious insiders, one exposing data and one selling it",
+"Gareth is a hacktivist, while his coworker is a script kiddie",
+"Both are unaware insiders who caused harm by accident",
+"Both are nation state actors seeking geopolitical gain"
+],
+"ans": 0,
+"exp": "Malicious insiders act for money, harm to the organization, or public exposure."
+},
+{
+"id": "c3-13",
+"wk": 13,
+"src": "new",
+"type": "single",
+"q": "Martin at a federal agency learns that a foreign group has recorded the agency's encrypted traffic for years. Today the group cannot read any of it. His director asks why this matters if the encryption still holds, and whether to start moving to new encryption now. What explains the concern?",
+"opts": [
+"Future computing could break today's encryption on stored data",
+"The recordings let attackers bypass MFA in real time",
+"The traffic can be replayed to flood the agency's servers",
+"The group can use the traffic to create deepfake videos"
+],
+"ans": 0,
+"exp": "Quantum computing may break modern encryption, exposing data collected in the past."
+},
+{
+"id": "c3-14",
+"wk": 13,
+"src": "new",
+"type": "single",
+"q": "Shopper Jamal finds a parking ticket in downtown Toronto with a printed code to scan and pay. He scans it and types his card number into an official looking page. His sister got the same ticket, typed the city's website by hand, and found no ticket in the system. Why did this trick work on Jamal?",
+"opts": [
+"He could not see where the code led before trusting it",
+"The code was encrypted, so his phone's filter could not scan it",
+"The code stored his card details from an earlier payment",
+"The code bypassed MFA by storing his password inside"
+],
+"ans": 0,
+"exp": "QR codes hide their destination and became familiar during COVID-19."
+},
+{
+"id": "c3-15",
+"wk": 13,
+"src": "new",
+"type": "single",
+"q": "A state backed group spends six months studying a supplier in Montreal, gets a foothold on one engineer's laptop, and then moves from that laptop to the design servers. Later it copies files out, hides its tools during scans, creates hidden accounts to come back, and finally demands payment. What happened right after the foothold?",
+"opts": [
+"Lateral movement from the laptop to other systems",
+"Exfiltration of the design files to an outside server",
+"Persistence through hidden accounts for later access",
+"Extensive reconnaissance on staff and systems"
+],
+"ans": 0,
+"exp": "Recon, foothold, lateral movement, exfiltration, evasion, persistence, demands."
+},
+{
+"id": "c3-16",
+"wk": 13,
+"src": "new",
+"type": "single",
+"q": "Inside a manufacturer's network, an intruder uses only PowerShell and normal Windows tools, so the antivirus sees nothing strange. The intruder also logs in every morning at nine with a stolen manager account, exactly like the real manager. Analyst Tamsin is asked why the tools missed it. What best explains it?",
+"opts": [
+"Legitimate tools and real logins blend in with daily work",
+"PowerShell encrypts its traffic so no log can record it",
+"The intruder disabled logging on every endpoint first",
+"Antivirus cannot scan files inside Windows system folders"
+],
+"ans": 0,
+"exp": "Living off the land and credential compromise both blend in with normal activity."
+},
+{
+"id": "c3-17",
+"wk": 13,
+"src": "new",
+"type": "single",
+"q": "An attacker studies an accounting firm's staff on LinkedIn and learns which version of a file sharing app it runs. She then builds a document that exploits that exact version, but it is still sitting on her laptop and nothing has been sent. A student argues this is still reconnaissance. Which stage is it really?",
+"opts": [
+"Weaponization, building an exploit tailored to the victim",
+"Reconnaissance, gathering information about the target",
+"Delivery, getting the payload onto the victim's system",
+"Installation, creating persistence on the victim's machine"
+],
+"ans": 0,
+"exp": "Research is reconnaissance; building the tailored document is weaponization."
+},
+{
+"id": "c3-18",
+"wk": 13,
+"src": "new",
+"type": "single",
+"q": "Kelly's infected laptop starts checking in with an outside server every five minutes to ask for instructions, and new tools arrive through that channel. IT person Tony spots the regular check ins in the firewall logs and blocks the server. The laptop is still infected, but the attacker never reaches the file server. Which stage did Tony break?",
+"opts": [
+"Command and Control, the covert channel used to steer the attack",
+"Installation, where persistence was created on the laptop",
+"Actions on Objectives, where the attacker reached the goal",
+"Exploitation, where the payload first ran on the laptop"
+],
+"ans": 0,
+"exp": "Cutting the C2 channel stopped the chain before actions on objectives."
+},
+{
+"id": "c3-19",
+"wk": 13,
+"src": "new",
+"type": "single",
+"q": "Sales rep Fiona gets a text about a missed parcel with a link. It sends her to a fake app store where she installs a tracking app that is really malware. The malware then abuses the company's system for managing work phones to look around the corporate network. Which kill chain is this, and what was abused?",
+"opts": [
+"The mobile kill chain, abusing mobile device management",
+"The cloud kill chain, abusing leaked access keys",
+"The Cyber Kill Chain, abusing router SNMP settings",
+"The APT lifecycle, abusing DNS lookups for tunneling"
+],
+"ans": 0,
+"exp": "The mobile chain uses smishing, SIM swaps, rogue apps, and MDM abuse."
+},
+{
+"id": "c3-20",
+"wk": 13,
+"src": "new",
+"type": "single",
+"q": "Erin's company in Mississauga keeps getting breached. She subscribes to advisories, groups servers by type, and scans them on a schedule with credentials, which reveals missing patches the old outside scans never saw. Then a review of what is being scanned finds one subnet nobody ever included, exactly where attackers entered. Which control found that subnet?",
+"opts": [
+"Scope reviews, confirming every system is included",
+"Threat advisories from CIS and the sector ISAC",
+"Authenticated scanning with credentials on servers",
+"Logical grouping of assets by type and purpose"
+],
+"ans": 0,
+"exp": "Scope reviews make sure no system or subnet is left out of scanning."
+},
+{
+"id": "c4-01",
+"wk": 14,
+"src": "kt",
+"type": "single",
+"q": "Researcher Zoe in Toronto finds a new phishing campaign. She publishes its domains, file hashes and a short description on a free community exchange used by about two hundred thousand participants in one hundred forty countries. Minutes later, an analyst in Halifax who follows her post has the indicators in his firewall. What is Zoe's post called on that platform?",
+"opts": [
+"A pulse on AlienVault Open Threat Exchange",
+"A bundle sent over the TAXII protocol",
+"An advisory from the MS-ISAC mailing list",
+"A warninglist published on GitHub by MISP"
+],
+"ans": 0,
+"exp": "AlienVault OTX's free feeds are called pulses."
+},
+{
+"id": "c4-02",
+"wk": 14,
+"src": "kt",
+"type": "single",
+"q": "Paula's TIP at a manufacturer pulls new indicators from a provider's server every hour. When her own honeypot catches something new, the same connection pushes it back up so other members can use it. Her colleague who only receives email advisories has no automatic way to send findings back. What connection does Paula use?",
+"opts": [
+"TAXII, a protocol that moves threat data in both directions",
+"STIX, a structure that defines how threat data is written",
+"RSS, a one way feed of updates from a website",
+"An email subscription that requires a registered account"
+],
+"ans": 0,
+"exp": "TAXII is bi directional transport; STIX is the format."
+},
+{
+"id": "c4-03",
+"wk": 14,
+"src": "kt",
+"type": "single",
+"q": "Marco's team at a software company in Ottawa runs a honeypot, and when an attacker logs in, Marco chats with them in the attacker's own forum to learn their tools. The data is rich and three weak spots are fixed that week. The next day the company website is hit by a DDoS attack, because the attacker noticed. Which approach did Marco use?",
+"opts": [
+"Active collection, interacting directly with the attacker",
+"Passive collection, reading public posts without contact",
+"Bulk collection, downloading large IoC data sets",
+"Normalization, converting feeds into one standard format"
+],
+"ans": 0,
+"exp": "Active collection gives depth and faster mitigation but needs skill and risks retaliation."
+},
+{
+"id": "c4-04",
+"wk": 14,
+"src": "kt",
+"type": "single",
+"q": "Defender Ellen at a retail chain maps every subdomain and staff email address her company exposes publicly, finds a forgotten test server open to the internet, and shuts it down. An attacker uses a different tool to automatically gather the same kind of public data about a competitor. Both work only from public information. What discipline are they using?",
+"opts": [
+"Open source intelligence, using tools like Maltego and Spiderfoot",
+"Human intelligence, interviewing people in several tiers",
+"Signals intelligence, intercepting electromagnetic signals",
+"Cyber counter intelligence, running sock puppets and honeypots"
+],
+"ans": 0,
+"exp": "OSINT uses public information; Maltego and Spiderfoot are the named tools."
+},
+{
+"id": "c4-05",
+"wk": 14,
+"src": "kt",
+"type": "single",
+"q": "Investigator Victor starts by interviewing a security researcher by phone and listening to recordings of a ransomware group's podcast appearance. Months later, he works through a harder source: a former member of the group who left after a falling out and agrees to talk. What discipline is he practising?",
+"opts": [
+"Human intelligence, moving from accessible people to harder sources",
+"Open source intelligence, reading public posts and records",
+"Communications intelligence, intercepting calls and messages",
+"Active collection through a honeypot on his network"
+],
+"ans": 0,
+"exp": "HUMINT takes a multi tier approach, from easy sources to defectors and agents."
+},
+{
+"id": "c4-06",
+"wk": 14,
+"src": "kt",
+"type": "single",
+"q": "Researcher Hugo reports a flaw through a bug bounty. After weeks of validation, an authority approved to number vulnerabilities assigns it an ID. Days later, a national database publishes it with a severity score of 8.1, so companies everywhere can look it up. Which organization oversees the ID list and approves those numbering authorities?",
+"opts": [
+"MITRE, the nonprofit that runs the CVE program",
+"The NVD, a database that adds CVSS scores",
+"CISA, the United States cybersecurity agency",
+"The MS-ISAC, a center for state governments"
+],
+"ans": 0,
+"exp": "MITRE oversees CVE; the NVD publishes the entries with CVSS scores."
+},
+{
+"id": "c4-07",
+"wk": 14,
+"src": "kt",
+"type": "single",
+"q": "Dan's team subscribes to forty feeds, though only nine match its technology. Real alerts get buried, storage fills up, and the team now holds personal data it never needed. After a review, Dan keeps only the nine relevant feeds and alerts finally stand out again. What was the original problem called?",
+"opts": [
+"Data hoarding, collecting data that supports no current objective",
+"Data aggregation, pooling broad data into one central store",
+"Normalization, converting every feed into one shared format",
+"Enrichment, adding context to indicators before analysis"
+],
+"ans": 0,
+"exp": "Hoarding buries real alerts, fills storage, and raises privacy exposure."
+},
+{
+"id": "c4-08",
+"wk": 14,
+"src": "kt",
+"type": "single",
+"q": "Amira receives a CSV of IP addresses, a JSON file of domains, and a PDF report. Nobody can compare them, so the same malicious address sitting in all three goes unnoticed. She converts all three into one standard format before loading them into the TIP, and the overlap appears in minutes, though some context from the PDF does not fit. What format does she use?",
+"opts": [
+"STIX, the usual standard for normalizing threat data",
+"TAXII, the protocol that transports threat data",
+"CVSS, the scoring system for vulnerability severity",
+"YARA, the pattern rules that match suspicious files"
+],
+"ans": 0,
+"exp": "Normalization converts data into one format, usually STIX, at the cost of some detail."
+},
+{
+"id": "c4-09",
+"wk": 14,
+"src": "kt",
+"type": "single",
+"q": "Before touching a suspicious IP address, Jorge's team at a parts manufacturer first decides what they need to know: is this address linked to ransomware that targets manufacturers? A team down the hall skipped that and enriched every indicator with every detail it could find, ending with piles of information and no answer. What did Jorge's team do first?",
+"opts": [
+"Gathered requirements before any enrichment began",
+"Correlated the address against other feeds first",
+"Loaded the address into the SIEM and firewall first",
+"Repeated the cycle with tomorrow's new data first"
+],
+"ans": 0,
+"exp": "Enrichment starts with requirements, then correlate and enrich, analyze, integrate, repeat."
+},
+{
+"id": "c4-10",
+"wk": 14,
+"src": "kt",
+"type": "single",
+"q": "Selena's team wants to scrape an attacker forum hosted in another country. The scraping is legal at home. Before starting, she checks that country's laws and learns the scraping would be illegal there, so the team finds another source. A rival team scraped the same forum and received a legal complaint from that country. Which principle did Selena respect?",
+"opts": [
+"Respecting sovereignty, since that country's laws may apply",
+"Avoiding conflict of interest and any unfair advantage",
+"Getting proper consent before collecting private data",
+"Avoiding bias or discrimination when flagging users"
+],
+"ans": 0,
+"exp": "Collection sourced from another country can fall under that country's laws."
+},
+{
+"id": "c4-11",
+"wk": 14,
+"src": "new",
+"type": "single",
+"q": "Gary runs IT for a small county government in Ohio with almost no budget. He joins a nonprofit operating within and for US government interests and starts receiving free advisories, threat feeds, and tools made for state and local governments. A neighbouring county never joined and keeps learning about attacks from the news. Where did Gary go?",
+"opts": [
+"CIS, through the MS-ISAC",
+"AlienVault OTX, through community pulses",
+"VirusTotal, through its free public API",
+"DarkOwl, through searchable darknet scrapes"
+],
+"ans": 0,
+"exp": "CIS offers free resources to state and local governments through the MS-ISAC."
+},
+{
+"id": "c4-12",
+"wk": 14,
+"src": "new",
+"type": "single",
+"q": "Owen at a law office checks a suspicious invoice by searching its hash on a free Google managed service that inspects files, URLs and IPs. Forty different security scanners flag it, because the same file went to thousands of companies. His coworker Dana trusted the one antivirus on her laptop, which called it clean. What was the advantage Owen used?",
+"opts": [
+"Checking many engines at once instead of trusting one",
+"Running the file in a sandbox to watch its behavior",
+"Scoring the firm's overall security posture",
+"Mapping the domain to its owners and related emails"
+],
+"ans": 0,
+"exp": "VirusTotal checks against many engines at once and has a free public API."
+},
+{
+"id": "c4-13",
+"wk": 14,
+"src": "new",
+"type": "single",
+"q": "Lina compares two feed vendors for her bank. One has strong certifications, hundreds of thousands of sensors, its own research team, and updates several times a day. The other updates once a week from a few public lists, so attacker servers change long before its indicators arrive. What three factors is Lina weighing?",
+"opts": [
+"Industry reputation, update frequency, and the quality of sources",
+"Normalization format, storage location, and bandwidth needs",
+"Active collection, passive collection, and retaliation risk",
+"Consent, sovereignty, and conflict of interest rules"
+],
+"ans": 0,
+"exp": "Feed credibility depends on reputation, update frequency (daily at minimum), and sources."
+},
+{
+"id": "c4-14",
+"wk": 14,
+"src": "new",
+"type": "single",
+"q": "Tariq writes a small script at an insurance company. Every new file hash the email gateway sees is sent to a provider, which has already collected and analyzed its own data, and a verdict comes back in seconds with no copy and paste. Before the script, an analyst checked hashes by hand and many were never checked. Which collection method is Tariq using?",
+"opts": [
+"An API request answered automatically by the provider",
+"An email subscription that requires a registered account",
+"A TAXII collection that pushes data both ways",
+"A TIP notification triggered by a watchlist hit"
+],
+"ans": 0,
+"exp": "With an API, the provider exposes its analysis and answers each request."
+},
+{
+"id": "c4-15",
+"wk": 14,
+"src": "new",
+"type": "single",
+"q": "Nadia reads attacker discussions on public social media and studies malware samples from a public repository. Nobody on the other side ever knows she is there, and there are few privacy concerns. But when she needs to know exactly which tool an attacker will use next week, the public posts do not say. What trade off is she living with?",
+"opts": [
+"Attackers do not notice her, but the detail she gets is limited",
+"She gets rich detail, but faces a high risk of retaliation",
+"She gets complete detail, with no privacy concerns at all",
+"She mitigates quickly, but must run a honeypot to do it"
+],
+"ans": 0,
+"exp": "Passive collection is quiet and lower risk, but shallower than active collection."
+},
+{
+"id": "c4-16",
+"wk": 14,
+"src": "new",
+"type": "single",
+"q": "A security team wants three things this quarter: a view of which threats are rising in its sector, a deep profile of a brand new group, and a fast response to an attacker who just opened a honey file on the finance server. A manager asks which collection approach fits each. What is the right mapping?",
+"opts": [
+"Landscape passive, actor profiling both, incident response active",
+"Landscape active, actor profiling passive, incident response both",
+"Landscape both, actor profiling active, incident response passive",
+"All three tasks should use only passive collection"
+],
+"ans": 0,
+"exp": "Landscape and risk assessment are passive, incident response is active, profiling uses both."
+},
+{
+"id": "c4-17",
+"wk": 14,
+"src": "new",
+"type": "single",
+"q": "Gwen's team creates a fake online persona to join an attacker forum and runs a honeypot to watch what attackers try. Meanwhile, an attacker group posts false claims that it has hacked Gwen's company, hoping to waste her team's time. Which statement describes both sides correctly?",
+"opts": [
+"Gwen uses offensive counter intelligence; attackers use it against her",
+"Gwen uses passive collection; attackers use signals intelligence",
+"Gwen uses human intelligence; attackers use open source intelligence",
+"Gwen uses defensive counter intelligence; attackers use data hoarding"
+],
+"ans": 0,
+"exp": "Sock puppets and honeypots are offensive CCI; attackers also use misinformation as CCI."
+},
+{
+"id": "c4-18",
+"wk": 14,
+"src": "new",
+"type": "single",
+"q": "Simone's company searches a service that collects data from Tor sites, Telegram chats, and I2P records. It finds its own name on a ransomware leak site with a sample of stolen files, and starts its response before any news story appears. A larger company builds its own crawler in Python for the forums in its industry. What source are they both using?",
+"opts": [
+"Darknet data scrapes, such as those offered by DarkOwl",
+"Bulk IoC data, such as MISP WarningLists on GitHub",
+"Malware samples, such as those from MalwareBazaar",
+"Vulnerability databases, such as the CVE list and NVD"
+],
+"ans": 0,
+"exp": "Darknet scrapes make hidden sources searchable; organizations can also build their own crawlers."
+},
+{
+"id": "c4-19",
+"wk": 14,
+"src": "new",
+"type": "single",
+"q": "Leah's company collects data about European users, so the law requires storage in specific locations. She anonymizes personal fields as they arrive and limits who can open the data. Down the hall, another team subscribes to dozens of bulk feeds at once and the office network slows to a crawl. Which consideration did the other team forget?",
+"opts": [
+"Whether the network bandwidth could handle the volume",
+"Whether the data was stored in the required location",
+"Whether personal fields were anonymized on arrival",
+"Whether access to the data was strongly controlled"
+],
+"ans": 0,
+"exp": "Bulk collection must respect storage and privacy laws, access control, and bandwidth limits."
+},
+{
+"id": "c4-20",
+"wk": 14,
+"src": "new",
+"type": "single",
+"q": "A manager at a phone company asks the intelligence team to collect a rival's private pricing documents from a recent leak, calling it threat research. The team refuses. At another company, the team agrees, and when it comes out, the company faces lawsuits. What principle was at stake?",
+"opts": [
+"A conflict of interest that gives an unfair business advantage",
+"Respecting the sovereignty of the country hosting the leak",
+"Avoiding bias or discrimination when flagging users",
+"Getting consent before collecting public information"
+],
+"ans": 0,
+"exp": "Using threat research as cover to gain an advantage over a competitor is a conflict of interest."
+},
+{
+"id": "c8-01",
+"wk": 21,
+"src": "kt",
+"type": "single",
+"q": "A small software firm in Kitchener, a public library in London, and a construction company in Barrie all join the same sharing organization and swap phishing indicators with each other every week. A member of a bank asks why they do not just join an ISAC like FS-ISAC. What distinguishes the group they joined?",
+"opts": [
+"It shares across many sectors instead of serving one industry",
+"It is restricted to federal government agencies only",
+"It only accepts unstructured PDF reports from members",
+"It operates only outside of North America"
+],
+"ans": 0,
+"exp": "ISAOs share across diverse sectors; ISACs are organized around a single sector."
+},
+{
+"id": "c8-02",
+"wk": 21,
+"src": "kt",
+"type": "single",
+"q": "A private power company in Texas reports a suspicious intrusion under a United States framework built to improve threat sharing about critical infrastructure between government and private owners. The agency behind it links the report to similar ones from two water utilities and shares guidance back to all three. Which framework is this?",
+"opts": [
+"CITISF, developed by CISA",
+"ENISA guidance for EU member states",
+"PRIDA from the African Union",
+"The Cybersecurity Tech Accord"
+],
+"ans": 0,
+"exp": "CITISF was developed by CISA; ENISA serves the EU and PRIDA the African Union."
+},
+{
+"id": "c8-03",
+"wk": 21,
+"src": "kt",
+"type": "single",
+"q": "A security vendor uploads high quality, unique indicators to a small private alliance of vendors in STIX format. An algorithm compares each submission against what other members sent and scores it. A member that uploads low value data finds it gets far less back from the alliance than the vendor does. How does this alliance encourage quality?",
+"opts": [
+"Scoring submissions and rewarding good ones with early access",
+"Paying members a cash reward for every indicator submitted",
+"Holding mandatory in person committee reviews of all data",
+"Requiring members to hand over proprietary source code"
+],
+"ans": 0,
+"exp": "The Cyber Threat Alliance scores submissions and grants reciprocal, early access."
+},
+{
+"id": "c8-04",
+"wk": 21,
+"src": "kt",
+"type": "single",
+"q": "In 2014, a financial sharing center and a clearing corporation launched a platform to automate STIX and TAXII sharing for banks, with free and paid features. Not enough large or small banks adopted it, it never became profitable, and after a few years it was shut down. Analyst Corinne is asked why it failed. What should she answer?",
+"opts": [
+"It missed adoption targets and never became economically viable",
+"A ransomware breach destroyed its central database",
+"Regulators issued a legal ban on financial threat sharing",
+"It could not support standard TCP/IP networking"
+],
+"ans": 0,
+"exp": "Soltra Edge failed on economic viability and adoption."
+},
+{
+"id": "c8-05",
+"wk": 21,
+"src": "kt",
+"type": "single",
+"q": "Diana shares an indicator with her community and notes that it came from her honeypot last Tuesday, with a log excerpt attached. Another member posts indicators with no source and no date, and they are ignored. A newcomer asks what Diana did that builds trust. Which answer matches the course's primary trust builder?",
+"opts": [
+"Being transparent about where and when the data was gathered",
+"Consuming data while keeping her own findings private",
+"Submitting raw, unvalidated feeds to maximize volume",
+"Removing all dates and context to protect the source"
+],
+"ans": 0,
+"exp": "Transparency on telemetry source and date helps others judge reliability."
+},
+{
+"id": "c8-06",
+"wk": 21,
+"src": "kt",
+"type": "single",
+"q": "Attackers test a new phishing kit on retailers in March. Through a council that links many separate ISACs, banks hear about it and prepare before the kit reaches them in April. A bank that listens only to its own sector learns about the kit when customers start losing money. What advantage did the linked council give?",
+"opts": [
+"Broader perspectives and early warnings across sectors",
+"Sharing restricted to identical commercial competitors",
+"No further need for internal firewall hardware",
+"Lock in to a single security vendor's tools"
+],
+"ans": 0,
+"exp": "Cross industry sharing like the National Council of ISACs gives earlier, wider awareness."
+},
+{
+"id": "c8-07",
+"wk": 21,
+"src": "kt",
+"type": "single",
+"q": "The IT team at a college in Peterborough wants to join a sharing center whose members face the same problems it does: stolen student portal logins, phishing aimed at grant applications, and attacks on campus labs. One colleague suggests the largest centers because they share the most data. Another wants the one built for institutions like theirs. Which center fits the college?",
+"opts": [
+"REN-ISAC",
+"FS-ISAC",
+"E-ISAC",
+"NH-ISAC"
+],
+"ans": 0,
+"exp": "REN-ISAC targets colleges, universities and research labs."
+},
+{
+"id": "c8-08",
+"wk": 21,
+"src": "kt",
+"type": "single",
+"q": "A retail sharing group wants to understand why a certain type of employee steals data before quitting. Instead of adding another firewall feed, it invites a behavioral psychologist and a data scientist to its monthly session, and then shares their insight on motivations with all members. Which best practice is this?",
+"opts": [
+"Cross disciplinary collaboration with experts outside security",
+"Disabling firewall logging to speed up incident response",
+"Relying only on AI feeds with no human analyst review",
+"Publishing customer personal data to public paste sites"
+],
+"ans": 0,
+"exp": "Experts outside IT reveal attacker motivations and tactics."
+},
+{
+"id": "c8-09",
+"wk": 21,
+"src": "kt",
+"type": "single",
+"q": "A Canadian bank shares phishing indicators with a partner bank in France. Some indicators include email addresses and IP addresses of EU citizens, so the team sanitizes them first and confirms a legal basis for the transfer. A new analyst asks which regulation drives these extra steps. What is the answer?",
+"opts": [
+"The GDPR, governing EU personal data across borders",
+"HIPAA, governing health records in the United States",
+"PCI DSS, governing payment card processing",
+"FERPA, governing student education records"
+],
+"ans": 0,
+"exp": "Cross border sharing that includes EU personal data falls under the GDPR."
+},
+{
+"id": "c8-10",
+"wk": 21,
+"src": "kt",
+"type": "single",
+"q": "A sharing partner receives login data that was shared only to help detect fraud. Its marketing team then uses the email addresses in that data for a sales campaign. The original company had planned to sanitize future shares so only hashed values leave its network. What privacy danger occurred?",
+"opts": [
+"Secondary data misuse, reusing security data for other purposes",
+"Data over reliance on intelligence from sharing partners",
+"A protocol interoperability conflict between platforms",
+"Buffer ingestion flooding from oversized indicator files"
+],
+"ans": 0,
+"exp": "Data gathered for security must not be repurposed for profiling or marketing."
+},
+{
+"id": "c8-11",
+"wk": 21,
+"src": "new",
+"type": "single",
+"q": "Before joining a sharing group, security lead Farah at an insurer checks with legal which data may leave the company. At another insurer, security joins a group, but managers refuse to share anything and ignore what arrives, so the membership is wasted. Which readiness factor did the second insurer lack?",
+"opts": [
+"Cultural readiness to share and apply shared intelligence",
+"Technical compatibility of formats with partner systems",
+"Legal review of privacy and compliance obligations",
+"Quality focus instead of volume when sharing"
+],
+"ans": 0,
+"exp": "Cultural readiness is the willingness to both share and use shared intelligence."
+},
+{
+"id": "c8-12",
+"wk": 21,
+"src": "new",
+"type": "single",
+"q": "Two carmakers that build very different vehicles agree to share a new attack on connected car software. Neither is a direct competitor of the other, so neither worries about giving away business secrets, and both fix the flaw before drivers are affected. What kind of arrangement is this?",
+"opts": [
+"An industry alliance between non competing companies",
+"An ISAO spanning many unrelated sectors",
+"Vendor sharing between a supplier and its customers",
+"A public channel open to anyone on the internet"
+],
+"ans": 0,
+"exp": "Industry alliances form between companies in the same industry that are not direct competitors."
+},
+{
+"id": "c8-13",
+"wk": 21,
+"src": "new",
+"type": "single",
+"q": "Kenji compares two sharing platforms. One encrypts data end to end, strips personal details automatically, scores each submission against others with AI, and ships new features monthly. The other has a confusing interface, no validation, and its last update was three years ago. A platform he liked earlier was bought by a large company and lost key features. Which pitfall describes that earlier platform?",
+"opts": [
+"Vendor consolidation after an acquisition",
+"Failing to keep pace with STIX and TAXII 2.0",
+"Compliance burdens forcing features out",
+"Purely community funding with no revenue"
+],
+"ans": 0,
+"exp": "Acquisitions often change a platform's focus or features."
+},
+{
+"id": "c8-14",
+"wk": 21,
+"src": "new",
+"type": "single",
+"q": "Owen wants to share directly with two partner banks. He defines what they hope to gain, gets approval from the CISO, IT and legal, chooses the partners and methods, signs a memorandum of understanding and a data agreement, and then exchanges data over TAXII. A colleague asks what came right after defining the objectives. What was it?",
+"opts": [
+"Obtaining internal stakeholder approval",
+"Formalizing the partnership with agreements",
+"Establishing a secure, structured channel",
+"Identifying channel partners and methods"
+],
+"ans": 0,
+"exp": "Objectives, approval, partners and methods, agreements, then secure channels."
+},
+{
+"id": "c8-15",
+"wk": 21,
+"src": "new",
+"type": "single",
+"q": "Rosa removes personal data and checks each indicator before posting to a public community, and she also verifies indicators she takes from public feeds. A team elsewhere blindly blocks a legitimate cloud provider listed as malicious on a public feed. Why does Rosa validate what comes from public channels?",
+"opts": [
+"Attackers can publish false data on public feeds",
+"Public feeds are always months out of date",
+"Public channels forbid any form of sanitization",
+"Validation is only needed for paid private feeds"
+],
+"ans": 0,
+"exp": "Public channels can be poisoned, so data must be validated and sanitized."
+},
+{
+"id": "c8-16",
+"wk": 21,
+"src": "new",
+"type": "single",
+"q": "When a new malware family appears, one member of a sharing group shares not only the indicators but also the YARA rule that detects it and the steps to contain it. Members also audit each other's controls voluntarily, and one learns its backups were exposed. Which two best practices are these?",
+"opts": [
+"Sharing detection strategies and volunteer peer audits",
+"Sharing beyond digital threats and cross disciplinary work",
+"Reciprocity and technical compatibility checks",
+"Anonymization and long term storage limits"
+],
+"ans": 0,
+"exp": "Sharing detection logic and voluntary peer audits both add value beyond indicators."
+},
+{
+"id": "c8-17",
+"wk": 21,
+"src": "new",
+"type": "single",
+"q": "A company stops building its own detections because its sharing group usually warns it in time. An attack aimed only at that company goes unnoticed. Another company posts a full incident report that reveals its own unpatched server, and attackers return to that server. Which two challenges are shown?",
+"opts": [
+"Data over reliance, and sharing versus ops security",
+"Data management, and sustaining partner trust",
+"Resource allocation, and data confidentiality",
+"Cultural readiness, and technical compatibility"
+],
+"ans": 0,
+"exp": "Over reliance neglects your own detection; oversharing exposes your weaknesses."
+},
+{
+"id": "c8-18",
+"wk": 21,
+"src": "new",
+"type": "single",
+"q": "Members of an energy sector sharing center hesitate to share detailed threat data, because they fear competitors in the same market could use it against them. For months, only a few members post anything, and most just read. The center's coordinator, Ansel, is asked to fix participation without forcing anyone. What change does the course describe that improved trust and participation?",
+"opts": [
+"Mutual non disclosure agreements and clear rules on what to share",
+"Removing every member that competes with another member",
+"Paying members a fee for each indicator they share",
+"Making all shared data public to remove any secrecy"
+],
+"ans": 0,
+"exp": "Clear agreements reduced fear of competitive harm."
+},
+{
+"id": "c8-19",
+"wk": 21,
+"src": "new",
+"type": "single",
+"q": "A company shares indicators from an attack that police are still investigating. The attackers see them and change tactics, which hurts the case. At another company, shared data containing personal information accidentally becomes public and regulators open an inquiry. Which two legal concerns are these?",
+"opts": [
+"Status of indicators in investigations, and disclosure",
+"Cross border data flow, and employee privacy",
+"Third party agreements, and storage limits",
+"Secondary data misuse, and habit inference"
+],
+"ans": 0,
+"exp": "Shared indicators can affect proceedings, and accidental disclosure brings legal consequences."
+},
+{
+"id": "c8-20",
+"wk": 21,
+"src": "new",
+"type": "single",
+"q": "A shared report wrongly ties an innocent student's IP address to a hacking group, and she is questioned and suffers real stress. In another case, shared login times let someone work out when a manager is home or away. Which privacy harms do these show?",
+"opts": [
+"Psychological impact, and unintended inference of personal habits",
+"Secondary data misuse, and long term privacy erosion",
+"Cross jurisdictional flow, and employee privacy rights",
+"Data confidentiality, and sharing versus operational security"
+],
+"ans": 0,
+"exp": "False links harm individuals; patterns in shared data can reveal personal habits."
+},
+{
+"id": "c9-01",
+"wk": 22,
+"src": "kt",
+"type": "single",
+"q": "Months before any incident, Jun's team at a hospital in Windsor profiles the three ransomware groups most likely to target it, listing their IoCs and TTPs, writes a playbook for each, and decides which tools to buy first. When one of those groups attacks the following spring, the team already knows its moves. In which NIST phase did this work happen?",
+"opts": [
+"Preparation, before any incident is detected",
+"Detection and Analysis, while assessing an alert",
+"Containment, Eradication, and Recovery, during cleanup",
+"Post Incident Activity, while writing lessons learned"
+],
+"ans": 0,
+"exp": "Threat actor profiles built in Preparation drive playbooks and tooling choices."
+},
+{
+"id": "c9-02",
+"wk": 22,
+"src": "kt",
+"type": "single",
+"q": "During an active incident at a logistics company, Elena's team receives thousands of unfiltered indicators from ten feeds at once. Analysts spend hours sorting them, response slows to a crawl, and the one indicator that mattered is missed. A team elsewhere filters by relevance first and acts in minutes. What drawback hit Elena's team?",
+"opts": [
+"Analysis paralysis caused by unmanaged data overload",
+"Heuristic drift in the team's detection rules",
+"Algorithmic alert fatigue in an automated SOC",
+"A zero day blind spot in the scanner's coverage"
+],
+"ans": 0,
+"exp": "Unfiltered volume slows responders and hides critical threats."
+},
+{
+"id": "c9-03",
+"wk": 22,
+"src": "kt",
+"type": "single",
+"q": "At three in the morning an alert fires on a finance server. It is rated critical, and the detected tactics include privilege escalation. An automated real time response workflow built with IF and THEN logic handles it before any analyst wakes up. According to the course example, what does the workflow do?",
+"opts": [
+"Contains the device, emails security, and preserves process history",
+"Formats the server's drive and reinstalls the operating system",
+"Reboots the domain controller to clear active sessions",
+"Adds the alert to a monthly summary for later review"
+],
+"ans": 0,
+"exp": "Critical severity plus privilege escalation triggers containment and evidence preservation."
+},
+{
+"id": "c9-04",
+"wk": 22,
+"src": "kt",
+"type": "single",
+"q": "A logistics company in Montreal is hit by ransomware and the attackers demand payment within three days. Instead of paying, the team follows its playbook and does two pieces of intelligence work on the malware itself. By evening the files are restored for free. A company down the street skipped this work and paid the ransom. What did the playbook have the team do?",
+"opts": [
+"Identify the exact variant and look for a published key",
+"Negotiate with the attackers on public forums",
+"Cut power to the entire data center at once",
+"Overclock servers to brute force the encryption"
+],
+"ans": 0,
+"exp": "Known variants sometimes have published keys, which speeds recovery."
+},
+{
+"id": "c9-05",
+"wk": 22,
+"src": "kt",
+"type": "single",
+"q": "As a worm spread across the world, analyst Lucia compared a list of its known IoCs with her company's live network traffic, found two infected machines, and isolated them before the worm moved further. A neighbouring company did not check and its whole office was encrypted overnight. Which outbreak and technique does this describe?",
+"opts": [
+"WannaCry, triaged with IoC correlation against network traffic",
+"Heartbleed, triaged by prioritizing patching of exposed systems",
+"A deepfake campaign, triaged with AI voice detection",
+"Sensor tampering, triaged as a possible cyber physical attack"
+],
+"ans": 0,
+"exp": "Matching known WannaCry IoCs to live activity stopped the spread."
+},
+{
+"id": "c9-06",
+"wk": 22,
+"src": "kt",
+"type": "single",
+"q": "An online store is knocked offline during a holiday sale. Forensic analyst Yusuf learns which botnet was used, where its traffic came from, and that this botnet usually attacks during big sales. He also maps which services depend on the web server so checkout can survive next time. What kind of incident is he analyzing?",
+"opts": [
+"A denial of service attack, studied through botnets and traffic origins",
+"A malware infection, studied through variants and creator motives",
+"An insider threat, studied through odd hour data access",
+"A supply chain attack, studied through vendor posture"
+],
+"ans": 0,
+"exp": "DoS forensics focuses on botnet characteristics, traffic origins, timing and dependencies."
+},
+{
+"id": "c9-07",
+"wk": 22,
+"src": "kt",
+"type": "single",
+"q": "After an attack, analyst Petra follows the ransom payment on the blockchain. The wallet links to wallets used in other attacks by a known group. Knowing who is behind it, she updates detections for that group's tools before its next attempt. How is cryptocurrency tracking helping her response adapt?",
+"opts": [
+"It supports attribution and fingerprinting of the ransomware",
+"It generates Bitcoin to pay future extortion demands",
+"It replaces the corporate firewall with blockchain nodes",
+"It stores encrypted backups inside smart contracts"
+],
+"ans": 0,
+"exp": "Following wallet flows gives indirect attribution and variant fingerprinting."
+},
+{
+"id": "c9-08",
+"wk": 22,
+"src": "kt",
+"type": "single",
+"q": "A manufacturer's response plan relies only on cybersecurity news headlines and blog posts, most about systems it does not use. When good intelligence does arrive, nobody knows who should act on it or how, so reports pile up unread. A consultant names two pitfalls. Which pair is it?",
+"opts": [
+"Lack of customization, and failure to operationalize",
+"Joining ISACs, and automating IP blocks",
+"Too much tailoring, and too many processes",
+"Using legal counsel, and benchmarking recovery"
+],
+"ans": 0,
+"exp": "Generic sources and no defined response process both weaken intelligence driven response."
+},
+{
+"id": "c9-09",
+"wk": 22,
+"src": "kt",
+"type": "single",
+"q": "After a breach that started with a fake shipping notice, Omar's company rebuilds part of its awareness program during the recovery phase, using what the investigation uncovered. Within two months, the number of staff reporting suspicious emails rises sharply, and fewer people click. His manager asks the course's explanation for why recovery intelligence makes training more effective. What is it?",
+"opts": [
+"It focuses training on the real attacks the company faced",
+"It mandates surprise phishing quizzes every single day",
+"It replaces staff with automated bot responders",
+"It exempts executives from the security policy"
+],
+"ans": 0,
+"exp": "Recovery intelligence lets training focus on real tactics the organization encountered."
+},
+{
+"id": "c9-10",
+"wk": 22,
+"src": "kt",
+"type": "single",
+"q": "Kevin reviews his SOC's numbers after adding three new feeds. Detection is steady, but one feed produces alert after alert that turns out to be harmless, and analysts spend their mornings closing them. His manager asks which metric best shows that feed is poorly tuned. What should Kevin point to?",
+"opts": [
+"A high false positive rate for alerts from that feed",
+"A shorter mean time to detect across all incidents",
+"A lower cost per incident this quarter",
+"A slower ingestion time for the feed's data"
+],
+"ans": 0,
+"exp": "A high false positive rate signals noisy, poorly tuned intelligence."
+},
+{
+"id": "c9-11",
+"wk": 22,
+"src": "new",
+"type": "single",
+"q": "A university IR team writes its policies and plans ahead of time. When a phishing breach hits, it detects and analyzes it, contains the accounts, removes the malware, and restores systems. Midway through, it finds a second infected server and loops back before moving on. Afterward it documents lessons learned. Which statement about the NIST lifecycle is shown?",
+"opts": [
+"Detection through recovery can cycle as new threats appear",
+"Each phase must finish completely before the next starts",
+"Lessons learned happen during the Preparation phase",
+"Containment always comes before any detection work"
+],
+"ans": 0,
+"exp": "NIST 800-61r2 notes detection, containment, eradication and recovery can be cyclical."
+},
+{
+"id": "c9-12",
+"wk": 22,
+"src": "new",
+"type": "single",
+"q": "Mia's SOAR platform runs an automatic hunt every hour for new indicators from her feeds. One morning it finds a match on a laptop and isolates it before anything spreads. Separately, her email provider warns that a supplier's account was compromised at other customers and that a look alike of her domain was registered. What role is intelligence playing here?",
+"opts": [
+"Preventing incidents with early warning and automation",
+"Benchmarking recovery against similar companies",
+"Managing reputation after a public breach",
+"Measuring cost per incident for leadership"
+],
+"ans": 0,
+"exp": "SOAR indicator hunting and provider warnings support incident prevention."
+},
+{
+"id": "c9-13",
+"wk": 22,
+"src": "new",
+"type": "single",
+"q": "When the Heartbleed bug became public, Mark's team used intelligence showing exactly which of its systems were exposed and how attackers were already using the flaw. They patched those servers first. A team without that intelligence patched in random order, leaving its most exposed server for last. How did intelligence help Mark's triage?",
+"opts": [
+"By scoping a zero day's spread so patching could be prioritized",
+"By correlating known IoCs with live network traffic",
+"By detecting deepfake voices in social engineering calls",
+"By flagging tampered environmental sensor readings"
+],
+"ans": 0,
+"exp": "Zero day scope intelligence sets triage and patching priorities."
+},
+{
+"id": "c9-14",
+"wk": 22,
+"src": "new",
+"type": "single",
+"q": "A finance clerk gets a video call from what looks like the CFO asking for an urgent wire transfer. An AI tool flags the video as a deepfake, and triage treats it as spear phishing. At a pharmaceutical plant, temperature sensors suddenly report impossible readings. How should that plant's triage treat the readings?",
+"opts": [
+"As a possible cyber physical attack through sensor tampering",
+"As a routine hardware fault with no security impact",
+"As a WannaCry style worm spreading across the network",
+"As a Heartbleed exploit against the plant's web server"
+],
+"ans": 0,
+"exp": "In industries relying on sensors, unusual data can signal cyber physical attacks."
+},
+{
+"id": "c9-15",
+"wk": 22,
+"src": "new",
+"type": "single",
+"q": "Forensic analyst Ravi finds that a malware sample matches a known family used against shipping companies, which predicts what else the attackers will target. Intelligence on the creator's past campaigns suggests the motive is espionage, not money, which changes how the company responds. What kind of forensic work is this?",
+"opts": [
+"Forensics on a malware incident",
+"Forensics on a denial of service attack",
+"Forensics on an insider threat",
+"Benchmarking recovery against others"
+],
+"ans": 0,
+"exp": "Malware forensics cross references variants, history, motives and origin."
+},
+{
+"id": "c9-16",
+"wk": 22,
+"src": "new",
+"type": "single",
+"q": "Intelligence shows a region in economic crisis is producing more fraud attacks, so a bank adjusts detection for traffic from there. Later, a health sharing center warns of an outbreak near one of the bank's offices, and the response plan shifts toward protecting staff. What do these two examples show?",
+"opts": [
+"Economic and biological indicators can adapt the response plan",
+"Cryptocurrency trends can attribute the fraud attacks",
+"Generic news feeds are enough to adapt response",
+"External legal counsel should rewrite supplier contracts"
+],
+"ans": 0,
+"exp": "Economic downturns and public health threats are adaptation pathways for incident response."
+},
+{
+"id": "c9-17",
+"wk": 22,
+"src": "new",
+"type": "single",
+"q": "After a breach, a retailer shares the attacker's TTPs with police, which helps link the attack to a group they are already investigating. Its insurer reviews the incident and reimburses recovery costs. Its lawyer then adds clauses to supplier contracts requiring incident notice within forty eight hours. Which partners appear here?",
+"opts": [
+"Law enforcement, an insurer, and outside legal counsel",
+"An MDR vendor, a cloud provider, and an ISAC",
+"A researcher, a TIP vendor, and an auditor",
+"A sharing alliance, a regulator, and the press"
+],
+"ans": 0,
+"exp": "Law enforcement investigates, insurers reimburse, and lawyers improve contracts."
+},
+{
+"id": "c9-18",
+"wk": 22,
+"src": "new",
+"type": "single",
+"q": "Intelligence shows a key vendor has had repeated incidents, so Tara adds monitoring on everything it connects to. A business email compromise campaign then targets her sector, and her team blocks the sender domains and automatically pulls the emails from every inbox. Later, an employee keeps opening sensitive folders at two in the morning. Which incident type is the last one?",
+"opts": [
+"An insider threat flagged by odd hour access",
+"A supply chain attack flagged by vendor posture",
+"A business email compromise flagged by sender domains",
+"An IoT incident flagged by new camera exploits"
+],
+"ans": 0,
+"exp": "Odd hour access to sensitive data and unusual transfers signal insider activity."
+},
+{
+"id": "c9-19",
+"wk": 22,
+"src": "new",
+"type": "single",
+"q": "After cleanup, Nadia's team hunts for the attacker's TTPs across every server and finds a second backdoor, preventing re infection. They also map the attacker's servers and domains and find the exact CVE that was exploited. Global intelligence then shows the same group hit twenty companies in her sector that month. Which benefit is the global finding?",
+"opts": [
+"Detecting related global incidents to shape the response strategy",
+"Facilitating proactive hunting to prevent re infection",
+"Identifying the attacker's infrastructure and servers",
+"Analyzing the attack vector and exploited vulnerability"
+],
+"ans": 0,
+"exp": "Wider attack patterns influence the response strategy."
+},
+{
+"id": "c9-20",
+"wk": 22,
+"src": "new",
+"type": "single",
+"q": "Every quarter, Kevin's team runs a tabletop exercise based on a real group's latest tactics, with legal and communications at the table. They keep a library of actor profiles anyone can open during an incident. Since then, mean time to detect has dropped from two days to four hours, and fewer incidents grow to critical before containment. Which metric tracks the last improvement?",
+"opts": [
+"Incident escalation rate before containment",
+"Incident recurrence rate for similar attacks",
+"Threat intelligence update frequency",
+"Overall incident volume over time"
+],
+"ans": 0,
+"exp": "Escalation rate measures how often incidents grow in severity before being contained."
+},
+{
+"id": "c10-01",
+"wk": 23,
+"src": "kt",
+"type": "single",
+"q": "Chloe runs security at a retail company. A service she subscribes to alerts her that twelve passwords belonging to staff with the company's email domain were just posted on a paste site after a phishing wave. She forces resets within the hour. A competitor without the service learns about its leaked passwords when an attacker logs into payroll. What is Chloe's service?",
+"opts": [
+"Account takeover monitoring, ATOM",
+"Vulnerability intelligence, VINT",
+"Attack surface management, ASM",
+"Third party risk management, TPRM"
+],
+"ans": 0,
+"exp": "ATOM focuses on identity and credential compromise; VINT is about flaws and ASM about the attack surface."
+},
+{
+"id": "c10-02",
+"wk": 23,
+"src": "kt",
+"type": "single",
+"q": "Nora's team learns that a foreign group may be recording encrypted traffic today in order to decrypt it once quantum computers mature. Her director asks for one immediate step the intelligence team can recommend, besides watching research and patent news about quantum breakthroughs. What should Nora recommend?",
+"opts": [
+"Find and retire weak algorithms such as RC4 and SHA-1",
+"Switch every system to 512 bit symmetric keys today",
+"Isolate all cloud storage from the wide area network",
+"Deploy honeypots that simulate retail shopping apps"
+],
+"ans": 0,
+"exp": "Audit for legacy cryptography and prioritize replacing it."
+},
+{
+"id": "c10-03",
+"wk": 23,
+"src": "kt",
+"type": "single",
+"q": "Risk manager Lily works with intelligence analyst Sam. She first sets the risk context using intelligence about likely attackers, then compares the company's weaknesses against those real threats, then coordinates the response with Sam's team, and finally keeps checking that controls still hold as threats change. Which approach is she following?",
+"opts": [
+"Frame, Assess, Respond, Monitor",
+"Forecast, Analyze, Remediate, Mitigate",
+"Filter, Allocate, Review, Measure",
+"Formulate, Audit, Rectify, Maintain"
+],
+"ans": 0,
+"exp": "F.A.R.M. ties risk management to threat intelligence."
+},
+{
+"id": "c10-04",
+"wk": 23,
+"src": "kt",
+"type": "single",
+"q": "A SOC manager wants her team to practise decisions under pressure. She runs a scenario where an incident unfolds like a game, analysts choose actions, and the platform shows the consequences of each choice. A colleague suggests a different provider for virtual reality training. Which platform is the course's example for the gamified scenarios?",
+"opts": [
+"Infiniqo",
+"Trace Labs",
+"AlienVault OTX",
+"Inspired eLearning"
+],
+"ans": 0,
+"exp": "Infiniqo is gamification; Inspired eLearning is the AR and VR example."
+},
+{
+"id": "c10-05",
+"wk": 23,
+"src": "kt",
+"type": "single",
+"q": "During a long malware analysis, analyst Aaron works in short focused sprints. He sets a timer, works without distraction until it rings, rests briefly, and repeats. He also answers any task that takes under two minutes right away. A teammate asks for his exact sprint and rest lengths. What does the course's technique use?",
+"opts": [
+"Twenty five minutes of work, then five minutes of rest",
+"Fifty minutes of work, then ten minutes of rest",
+"Two minutes of work, then thirty seconds of rest",
+"Forty five minutes of work, then fifteen minutes of rest"
+],
+"ans": 0,
+"exp": "The Pomodoro Technique uses 25 and 5; the 2 Minute Rule is separate."
+},
+{
+"id": "c10-06",
+"wk": 23,
+"src": "kt",
+"type": "single",
+"q": "A SOC's log volume doubles in a year and analysts fall behind. Its director cites an industry estimate quoted in the course about how much data will be created every second by 2026, and argues for AI filtering that surfaces only high value indicators. Which figure did the director quote?",
+"opts": [
+"About seven petabytes of data created every second",
+"About seventy terabytes of data created every second",
+"About seventeen exabytes of data created every second",
+"About five hundred gigabytes of data created every second"
+],
+"ans": 0,
+"exp": "IDC estimates 7 petabytes per second by 2026."
+},
+{
+"id": "c10-07",
+"wk": 23,
+"src": "kt",
+"type": "single",
+"q": "An analyst at a utility in Alberta asks to join a sharing community that is part of the Global Resiliency Framework. Members get platform access and closed monthly calls where energy sector threat intelligence is shared. A student friend instead registers for free with a community of defenders and advisors. Which community did the analyst join?",
+"opts": [
+"The Energy Analytic Security Exchange, known as EASE",
+"The ThreatQuotient Community with ThreatQ access",
+"The Cyber Defenders Alliance with free registration",
+"The Bleeping Computer reader forum"
+],
+"ans": 0,
+"exp": "EASE operates under the GRF with closed monthly calls."
+},
+{
+"id": "c10-08",
+"wk": 23,
+"src": "kt",
+"type": "single",
+"q": "Military planners assess a country before an operation. They study its political system, military strength, economy, social makeup, information networks, infrastructure, physical environment, and the time factor, then use the report to judge the opportunities, threats and challenges their forces will meet on the ground. Which modeling framework are they using?",
+"opts": [
+"PMESII-PT, used for country assessments in defense",
+"STRIDE, used for categorizing software threats",
+"The Diamond Model, used for describing intrusions",
+"DREAD, used for rating risk in applications"
+],
+"ans": 0,
+"exp": "PMESII-PT covers political, military, economic, social, information, infrastructure, physical environment and time."
+},
+{
+"id": "c10-09",
+"wk": 23,
+"src": "kt",
+"type": "single",
+"q": "A defence contractor wants to see which countries are buying which equipment and how a rival's military strength may grow. It uses a platform that connects millions of separate defense data points into assessments of countries, defense markets, and threat actor groups. Which provider and platform is this?",
+"opts": [
+"Janes, through its Intara platform",
+"Stratfor, through its RANE platform",
+"BAE Systems, through NetVIPR and ILAS",
+"Recorded Future, through its Intelligence Cloud"
+],
+"ans": 0,
+"exp": "Janes offers Intara; Stratfor uses RANE; BAE offers NetVIPR and ILAS."
+},
+{
+"id": "c10-10",
+"wk": 23,
+"src": "kt",
+"type": "single",
+"q": "A government writes a law requiring defenses against one specific ransomware family because it is the biggest threat this year. Within twelve months attackers switch tactics, the law protects against something nobody uses, and new attacks fall outside it. Another government writes principle based rules that still apply. What risk hit the first government?",
+"opts": [
+"Rules tied to current intelligence go obsolete fast",
+"Collapse of the country's public key infrastructure",
+"Permanent loss of private sector security funding",
+"Elimination of the country's data privacy laws"
+],
+"ans": 0,
+"exp": "Rules built rigidly on today's threats go stale and leave gaps."
+},
+{
+"id": "c10-11",
+"wk": 23,
+"src": "new",
+"type": "single",
+"q": "Chloe's team receives news of a new software flaw. One service tells her it is already exploited in the wild, that two of her servers run the affected version, and how to mitigate it today. Another service continuously tests her company from inside and outside and runs ransomware emulation to show which file shares fall first. Which pair are these?",
+"opts": [
+"Vulnerability intelligence, and attack surface management",
+"Account takeover monitoring, and vulnerability intelligence",
+"Attack surface management, and account takeover monitoring",
+"Third party risk management, and gamified training"
+],
+"ans": 0,
+"exp": "VINT adds context to flaws; ASM continuously maps and tests the attack surface."
+},
+{
+"id": "c10-12",
+"wk": 23,
+"src": "new",
+"type": "single",
+"q": "An engineering firm tracks its 3D printer manufacturer for vulnerabilities and incidents, isolates the printers on their own network, and monitors build files for unexpected changes. One night, file monitoring catches an attacker quietly editing a part design to make it weaker. Separately, a retail app warns shoppers about fake overlays asking for card numbers. Which technologies are involved?",
+"opts": [
+"3D printing for the firm, and augmented reality for the retailer",
+"Quantum computing for the firm, and 3D printing for the retailer",
+"Augmented reality for the firm, and quantum computing for the retailer",
+"Attack surface management for both the firm and the retailer"
+],
+"ans": 0,
+"exp": "3D printing calls for TPRM, isolation and file integrity monitoring; AR brings overlay phishing."
+},
+{
+"id": "c10-13",
+"wk": 23,
+"src": "new",
+"type": "single",
+"q": "A software company wants flaws in its own products caught as early as possible, long before customers ever install them, instead of finding out from a researcher after release. It also writes a separate response plan for issues found through attack surface management, because they need different steps. Where should it build in vulnerability intelligence?",
+"opts": [
+"Inside the SDLC, from design through release",
+"Inside a PMESII-PT country assessment",
+"Inside the Pomodoro work and rest cycle",
+"Only in the NIST post incident phase"
+],
+"ans": 0,
+"exp": "Incorporating VINT into the SDLC catches vulnerabilities early."
+},
+{
+"id": "c10-14",
+"wk": 23,
+"src": "new",
+"type": "single",
+"q": "Intelligence analyst Sam and risk manager Lily want to work together but keep misunderstanding each other. A consultant says deep expertise in both fields is not required, and that they should start by teaching each other key terms, then insert intelligence into risk processes, then build shared workflows. What is the first step?",
+"opts": [
+"Building a shared cross functional vocabulary",
+"Establishing integrated workflows and matrices",
+"Inserting intelligence into risk processes",
+"Hiring someone expert in both disciplines"
+],
+"ans": 0,
+"exp": "Mutual understanding comes first, then insertion, then integrated workflows."
+},
+{
+"id": "c10-15",
+"wk": 23,
+"src": "new",
+"type": "single",
+"q": "Over two years, Alex competes in OSINT challenges run by Trace Labs, earns the Certified Threat Intelligence Analyst certification, and tracks one APT group for a year, publishing findings as OTX pulses. His friend writes one blog post and attends a webinar. Which statement classifies Alex's path?",
+"opts": [
+"Long term learning through challenges, certification, and research",
+"Short term learning through blogs, webinars, and forums",
+"Gamified learning through simulated risk scenarios",
+"Hands on learning through an internship only"
+],
+"ans": 0,
+"exp": "Certifications, OSINT challenges and sustained research are long term approaches."
+},
+{
+"id": "c10-16",
+"wk": 23,
+"src": "new",
+"type": "single",
+"q": "Maria, a former bank fraud investigator, and Ken, an IT auditor, both want to move into threat intelligence. A mentor gives each of them different advice based on the skills they already have, and suggests they both attend webinars and find mentors later. Which advice from the course fits Ken, the auditor?",
+"opts": [
+"Compare COBIT with MITRE ATT&CK and sharpen data analysis",
+"Build on fraud investigation skills and learn the basics",
+"Learn networking, malware analysis and scripting from scratch",
+"Read security news daily and set up a home lab"
+],
+"ans": 0,
+"exp": "IT auditors map audit frameworks like COBIT to threat frameworks like ATT&CK."
+},
+{
+"id": "c10-17",
+"wk": 23,
+"src": "new",
+"type": "single",
+"q": "Analyst Dev explains a new threat to executives in terms of business risk, then gives the SOC the technical details. On weekends he joins OSINT capture the flag events, piecing together full stories from tiny clues. Which future proof skill do the capture the flag events mainly build?",
+"opts": [
+"A problem solving mindset from working with minimal data",
+"Stakeholder communication balancing detail and business risk",
+"Technical proficiency with the latest tools and labs",
+"Social networking through professional groups and events"
+],
+"ans": 0,
+"exp": "CTFs force analysts to piece together events from minimal data."
+},
+{
+"id": "c10-18",
+"wk": 23,
+"src": "new",
+"type": "single",
+"q": "Lina's security budget is cut by a third, so she automates routine triage and drops a low value feed to get more from each dollar. Weeks later, a conflict breaks out abroad and she shifts monitoring toward the groups tied to it. Which two future challenges is she handling?",
+"opts": [
+"Constrained budgets, and geopolitical turmoil",
+"Explosive data growth, and quantum computing",
+"Augmented reality phishing, and 3D printing risks",
+"Regulatory obsolescence, and public mistrust"
+],
+"ans": 0,
+"exp": "Budget pressure calls for automation; geopolitical events change threat patterns."
+},
+{
+"id": "c10-19",
+"wk": 23,
+"src": "new",
+"type": "single",
+"q": "Every morning before his shift, Omar scans Bleeping Computer and The Hacker News for new attacks, then reads Krebs on Security and Dark Reading for deeper stories over coffee. When a large breach hits a Canadian retailer, he already understands the group and its methods before his manager asks. Which practice from Module 10 is Omar following?",
+"opts": [
+"Keeping a pulse on the landscape through news and blogs",
+"Engaging in a closed community under a resiliency framework",
+"Building intelligence libraries for quick reference",
+"Running gamified scenarios to train under pressure"
+],
+"ans": 0,
+"exp": "Following news sites and blogs keeps analysts current."
+},
+{
+"id": "c10-20",
+"wk": 23,
+"src": "new",
+"type": "single",
+"q": "Years of breach intelligence helped shape privacy laws in Europe and California that now require companies to protect personal data. Intelligence about attacks on power grids and other essential services informed a European directive that strengthens critical infrastructure and increases cooperation between governments and businesses. Which pairing is correct?",
+"opts": [
+"GDPR and CCPA for privacy; the NIS Directive for critical infrastructure",
+"The NIS Directive for privacy; GDPR for critical infrastructure",
+"PCI DSS for privacy; HIPAA for critical infrastructure",
+"CCPA for critical infrastructure; GDPR for payment cards"
+],
+"ans": 0,
+"exp": "Intelligence informed GDPR and CCPA on privacy, and NIS on critical infrastructure."
 }
 ];
 
 const QUIZ_KEY = 'ti-m1-3-v2';
-const WEEKS = {1:'Intro to Threat Intelligence', 2:'Types of Threat Intelligence', 3:'Cyber Threat Landscape', 4:'Data Collection and Sources', 5:'Threat Intelligence Platforms', 6:'Threat Intelligence Analysis', 7:'Threat Hunting and Detection', 15:'Threat Intelligence Platforms', 16:'Threat Intelligence Analysis', 17:'Threat Hunting and Detection', 18:'Threat Intelligence Sharing and Collaboration', 19:'Incident Response', 20:'Future Trends and Continuous Learning'};
-const MODS = [1,2,3,4,5,6,7,15,16,17,18,19,20];
-const ML = w => w > 9 ? 'M' + (w - 10) + (w < 18 ? ' cases' : '') : 'M'+w;
+const WEEKS = {1:'Intro to Threat Intelligence', 2:'Types of Threat Intelligence', 3:'Cyber Threat Landscape', 4:'Data Collection and Sources', 5:'Threat Intelligence Platforms', 6:'Threat Intelligence Analysis', 7:'Threat Hunting and Detection', 15:'Threat Intelligence Platforms', 16:'Threat Intelligence Analysis', 17:'Threat Hunting and Detection', 11:'Intro to Threat Intelligence', 12:'Types of Threat Intelligence', 13:'Cyber Threat Landscape', 14:'Data Collection and Sources', 21:'Threat Intelligence Sharing and Collaboration', 22:'Incident Response', 23:'Future Trends and Continuous Learning', 18:'Threat Intelligence Sharing and Collaboration', 19:'Incident Response', 20:'Future Trends and Continuous Learning'};
+const MODS = [1,2,3,4,5,6,7,18,19,20,11,12,13,14,15,16,17,21,22,23];
+const CASEMOD = {11:1,12:2,13:3,14:4,15:5,16:6,17:7,21:8,22:9,23:10};
+const CASEWK = {1:11,2:12,3:13,4:14,5:15,6:16,7:17,8:21,9:22,10:23};
+const ML = w => CASEMOD[w] ? 'M' + CASEMOD[w] + ' cases' : (w > 9 ? 'M' + (w - 10) : 'M' + w);
 const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
 
 /* ---------- helpers ---------- */
@@ -7501,6 +9624,7 @@ function computeHistory(){
 
 let lastHistory = null;
 function renderHistory(){
+  setTimeout(() => { if(window.__refreshCases) window.__refreshCases(); }, 0);
   const h = computeHistory();
   lastHistory = h;
   $('hRounds').textContent = h.rounds;
@@ -7562,10 +9686,11 @@ function renderHistory(){
   $('nKT').textContent = QUESTIONS.filter(q => q.src === 'kt').length;
   $('nNew').textContent = QUESTIONS.filter(q => q.src === 'new').length;
   $('nC78').textContent = QUESTIONS.filter(q => q.wk === 17 || q.wk === 18).length; $('nC78s').textContent = QUESTIONS.filter(q => (q.wk === 17 || q.wk === 18) && q.src === 'kt').length;
-  MODS.forEach(w => { $('nW'+w).textContent = QUESTIONS.filter(q => q.wk === w).length; const n = QUESTIONS.filter(q => q.wk === w && q.src === 'kt').length; const sb = $('mS'+w); if(sb){ $('nS'+w).textContent = n; sb.hidden = !n; } });
+  MODS.forEach(w => { if(!$('nW'+w)) return; $('nW'+w).textContent = QUESTIONS.filter(q => q.wk === w).length; const n = QUESTIONS.filter(q => q.wk === w && q.src === 'kt').length; const sb = $('mS'+w); if(sb){ $('nS'+w).textContent = n; sb.hidden = !n; } });
   $('nLeads').textContent = h.leads.length;
   $('nRepeat').textContent = h.repeat.length;
   $('mLeads').disabled = !h.leads.length;
+  { const l78 = h.leads.filter(id => [7,17,18].includes(QMAP[id].wk)); $('nC78l').textContent = l78.length; $('mC78l').disabled = !l78.length; }
   $('mRepeat').disabled = !h.repeat.length;
 }
 
@@ -7881,10 +10006,30 @@ const shuf = a => shuffle(a);
 $('mAll').addEventListener('click', () => startRound(ids(() => true), 'Full queue, all modules (' + QUESTIONS.length + ')', 'all'));
 $('mKT').addEventListener('click', () => { const s = shuf(ids(q => q.src === 'kt')); startRound(s, 'Knowledge Test samples (' + s.length + ')', 'kt'); });
 $('mNew').addEventListener('click', () => { const s = shuf(ids(q => q.src === 'new')); startRound(s, 'New questions (' + s.length + ')', 'new'); });
-MODS.forEach(w => $('mW'+w).addEventListener('click', () => { const s = ids(q => q.wk === w); startRound(s, ML(w) + ' ' + WEEKS[w] + ' (' + s.length + ')', 'w' + w); }));
+MODS.forEach(w => $('mW'+w) && $('mW'+w).addEventListener('click', () => { const s = ids(q => q.wk === w); startRound(s, ML(w) + ' ' + WEEKS[w] + ' (' + s.length + ')', 'w' + w); }));
 MODS.forEach(w => { const b = $('mS'+w); if(b) b.addEventListener('click', () => { const s = shuf(ids(q => q.wk === w && q.src === 'kt')); if(s.length) startRound(s, ML(w) + ' samples (' + s.length + ')', 's' + w); }); });
 $('mC78').addEventListener('click', () => { const s = shuf(ids(q => q.wk === 17 || q.wk === 18)); startRound(s, 'M7 cases + M8 all (' + s.length + ')', 'c78'); });
+$('mC78l').addEventListener('click', () => { const s = (lastHistory || computeHistory()).leads.filter(id => [7,17,18].includes(QMAP[id].wk)); if(s.length) startRound(s.slice(), 'M7 cases + M8 leads (' + s.length + ')', 'c78l'); });
 $('mC78s').addEventListener('click', () => { const s = shuf(ids(q => (q.wk === 17 || q.wk === 18) && q.src === 'kt')); startRound(s, 'M7 cases + M8 samples (' + s.length + ')', 'c78s'); });
+/* ---------- cases picker ---------- */
+(function(){
+  const sel = new Set(); const pick = $('casePick'); if(!pick) return;
+  const chips = [...pick.querySelectorAll('.cchip')];
+  const pool = () => { const which = $('caseWhich').value; const wks = [...sel].map(m => CASEWK[m]);
+    if(which === 'leads'){ const L = (lastHistory || computeHistory()).leads; return L.filter(id => QMAP[id] && wks.includes(QMAP[id].wk)); }
+    return ids(q => wks.includes(q.wk) && (which === 'all' || q.src === 'kt')); };
+  const refresh = () => {
+    chips.forEach(c => { const m = +c.dataset.m; const n = QUESTIONS.filter(q => q.wk === CASEWK[m]).length; $('cc'+m).textContent = n; c.disabled = !n; c.setAttribute('aria-pressed', sel.has(m)); });
+    const n = sel.size ? pool().length : 0; $('caseN').textContent = n; $('caseStart').disabled = !n;
+    $('caseAll').textContent = sel.size === chips.length ? 'Clear' : 'Select all'; };
+  chips.forEach(c => c.addEventListener('click', () => { const m = +c.dataset.m; sel.has(m) ? sel.delete(m) : sel.add(m); refresh(); }));
+  $('caseAll').addEventListener('click', () => { if(sel.size === chips.length) sel.clear(); else chips.forEach(c => sel.add(+c.dataset.m)); refresh(); });
+  $('caseWhich').addEventListener('change', refresh);
+  $('caseStart').addEventListener('click', () => { const s = pool(); if(!s.length) return; const ms = [...sel].sort((a,b)=>a-b).map(m => 'M'+m).join(' + ');
+    const w = $('caseWhich').value; const tag = w === 'kt' ? ' samples' : w === 'leads' ? ' leads' : '';
+    startRound(shuf(s), 'Cases ' + ms + tag + ' (' + s.length + ')', 'cases'); });
+  window.__refreshCases = refresh; refresh();
+})();
 $('mLeads').addEventListener('click', () => { const s = (lastHistory || computeHistory()).leads; if(s.length) startRound(s.slice(), 'Open leads (' + s.length + ')', 'leads'); });
 $('mRepeat').addEventListener('click', () => { const s = (lastHistory || computeHistory()).repeat; if(s.length) startRound(s.slice(), 'Missed 2+ times (' + s.length + ')', 'repeat'); });
 $('retryBtn').addEventListener('click', () => {
@@ -8087,7 +10232,7 @@ RND=(function(){
   function ms(){setMS([['play',()=>{if(!running)toggle()}],['pause',()=>{if(running)toggle()}],['nexttrack',()=>{if(!item)running=true;next()}],
     ['previoustrack',()=>{if(item&&item.type==='a'){ra.currentTime=0;if(running)ra.play().catch(()=>{})}}],
     ['seekbackward',()=>{ra.currentTime=Math.max(0,ra.currentTime-10)}],['seekforward',()=>{ra.currentTime=Math.min(ra.duration||0,ra.currentTime+10)}]])}
-  return {enter(){ms();goBtn();showR()},leave(){if(running){running=false;ra.pause();stopTimer();goBtn()}}};
+  return {reset(){doc=null;stat={n:0,ok:0,bad:0};stats()},enter(){ms();goBtn();showR()},leave(){if(running){running=false;ra.pause();stopTimer();goBtn()}}};
 })();
 /* ---------- reset ---------- */
 function rsMsg(s,cls){const l=g('rsLine');if(l){l.textContent=s;l.className='save-line'+(cls?' '+cls:'')}}
